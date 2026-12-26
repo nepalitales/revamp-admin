@@ -1,4 +1,14 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787/api/admin";
+const BACKEND_ORIGIN =
+  typeof window === "undefined"
+    ? (process.env.API_URL || "http://localhost:8787")
+        .replace(/\/api\/admin\/?$/i, "")
+        .replace(/\/+$/, "")
+    : "";
+
+const API_BASE =
+  typeof window === "undefined"
+    ? `${BACKEND_ORIGIN}/api/admin`
+    : "/api/admin";
 
 interface ApiResponse<T = unknown> {
   success: boolean;

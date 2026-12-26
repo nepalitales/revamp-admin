@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    const backendOrigin = (process.env.API_URL || "http://localhost:8787")
+      .replace(/\/api\/admin\/?$/i, "")
+      .replace(/\/+$/, "");
+    return [
+      {
+        source: "/api/admin/:path*",
+        destination: `${backendOrigin}/api/admin/:path*`,
+      },
+    ];
+  },
 };
 
 export default withSentryConfig(nextConfig, {
