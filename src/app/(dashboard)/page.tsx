@@ -366,97 +366,97 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* ─── 4 Compact Soft-Grey KPI Cards ─────────────────────────── */}
+      {/* ─── 4 Rectangular KPI Cards ────────────────────────────────── */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Link href="/orders" className="group">
-          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex items-center gap-3.5 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
-            <div className="h-11 w-11 rounded-xl bg-white border border-[#EAECEF] shadow-2xs flex items-center justify-center shrink-0">
-              <ShoppingBag className="h-5 w-5 text-neutral-800" />
+          <div className="h-full rounded-xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex flex-col justify-between gap-3 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-600">Active orders</span>
+              <div className="h-8 w-8 rounded-lg bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
+                <ShoppingBag className="h-4 w-4 text-neutral-800" />
+              </div>
             </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <p className="text-xs font-medium text-neutral-500">Active orders</p>
-              {loading ? (
-                <Skeleton className="h-7 w-16" />
-              ) : (
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-neutral-900 tabular-nums">
-                    {data?.activeOrdersCount ?? 0}
-                  </span>
-                  <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-1.5 py-0.5 tabular-nums">
-                    {data?.placedCount ?? 0} placed
-                  </span>
+            {loading ? (
+              <Skeleton className="h-10 w-32" />
+            ) : (
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-neutral-900 tabular-nums">
+                  {data?.activeOrdersCount ?? 0}
                 </div>
-              )}
-            </div>
+                <p className="text-xs text-neutral-600 tabular-nums">
+                  {data?.placedCount ?? 0} new · {data?.preparingCount ?? 0} cooking · {data?.readyCount ?? 0} ready
+                </p>
+              </div>
+            )}
           </div>
         </Link>
 
         <Link href="/reports" className="group">
-          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex items-center gap-3.5 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
-            <div className="h-11 w-11 rounded-xl bg-white border border-[#EAECEF] shadow-2xs flex items-center justify-center shrink-0">
-              <PackageCheck className="h-5 w-5 text-neutral-800" />
+          <div className="h-full rounded-xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex flex-col justify-between gap-3 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-600">Paid orders</span>
+              <div className="h-8 w-8 rounded-lg bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
+                <PackageCheck className="h-4 w-4 text-neutral-800" />
+              </div>
             </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <p className="text-xs font-medium text-neutral-500">Paid orders</p>
-              {loading ? (
-                <Skeleton className="h-7 w-16" />
-              ) : (
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-neutral-900 tabular-nums">
-                    {data?.paidOrdersCount ?? 0}
-                  </span>
-                  <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-1.5 py-0.5 tabular-nums">
-                    Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")}
-                  </span>
+            {loading ? (
+              <Skeleton className="h-10 w-32" />
+            ) : (
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-neutral-900 tabular-nums">
+                  {data?.paidOrdersCount ?? 0}
                 </div>
-              )}
-            </div>
+                <p className="text-xs text-neutral-600 tabular-nums">
+                  Average order value ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")}
+                </p>
+              </div>
+            )}
           </div>
         </Link>
 
         <Link href="/orders/cancelled" className="group">
-          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex items-center gap-3.5 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
-            <div className="h-11 w-11 rounded-xl bg-white border border-[#EAECEF] shadow-2xs flex items-center justify-center shrink-0">
-              <Ban className="h-5 w-5 text-neutral-800" />
+          <div className="h-full rounded-xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex flex-col justify-between gap-3 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-600">Cancelled orders</span>
+              <div className="h-8 w-8 rounded-lg bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
+                <Ban className="h-4 w-4 text-neutral-800" />
+              </div>
             </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <p className="text-xs font-medium text-neutral-500">Cancelled orders</p>
-              {loading ? (
-                <Skeleton className="h-7 w-16" />
-              ) : (
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-neutral-900 tabular-nums">
-                    {data?.cancelledOrdersCount ?? 0}
-                  </span>
-                  <span className="text-[11px] font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-full px-1.5 py-0.5">
-                    this period
-                  </span>
+            {loading ? (
+              <Skeleton className="h-10 w-32" />
+            ) : (
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-neutral-900 tabular-nums">
+                  {data?.cancelledOrdersCount ?? 0}
                 </div>
-              )}
-            </div>
+                <p className="text-xs text-neutral-600">
+                  Total cancelled in selected period
+                </p>
+              </div>
+            )}
           </div>
         </Link>
 
         <Link href="/products" className="group">
-          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex items-center gap-3.5 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
-            <div className="h-11 w-11 rounded-xl bg-white border border-[#EAECEF] shadow-2xs flex items-center justify-center shrink-0">
-              <UtensilsCrossed className="h-5 w-5 text-neutral-800" />
+          <div className="h-full rounded-xl bg-[#F7F8FA] border border-[#EAECEF] p-4 flex flex-col justify-between gap-3 transition-all hover:border-neutral-300 hover:bg-[#F3F4F7]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-600">Menu products</span>
+              <div className="h-8 w-8 rounded-lg bg-white border border-[#EAECEF] flex items-center justify-center shrink-0">
+                <UtensilsCrossed className="h-4 w-4 text-neutral-800" />
+              </div>
             </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <p className="text-xs font-medium text-neutral-500">Menu products</p>
-              {loading ? (
-                <Skeleton className="h-7 w-16" />
-              ) : (
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-neutral-900 tabular-nums">
-                    {data?.productsCount ?? 0}
-                  </span>
-                  <span className="text-[11px] font-medium text-neutral-700 bg-white border border-neutral-200 rounded-full px-1.5 py-0.5 tabular-nums">
-                    {data?.categoriesCount ?? 0} categories
-                  </span>
+            {loading ? (
+              <Skeleton className="h-10 w-32" />
+            ) : (
+              <div className="space-y-1">
+                <div className="text-2xl font-bold text-neutral-900 tabular-nums">
+                  {data?.productsCount ?? 0}
                 </div>
-              )}
-            </div>
+                <p className="text-xs text-neutral-600 tabular-nums">
+                  Active across {data?.categoriesCount ?? 0} menu categories
+                </p>
+              </div>
+            )}
           </div>
         </Link>
       </div>
