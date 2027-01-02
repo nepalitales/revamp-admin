@@ -53,30 +53,50 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const navItems: Array<{
-  title: string;
-  href: string;
-  icon: typeof LayoutDashboard;
-  roles: AdminRole[];
+const navGroups: Array<{
+  label: string;
+  items: Array<{
+    title: string;
+    href: string;
+    icon: typeof LayoutDashboard;
+    roles: AdminRole[];
+  }>;
 }> = [
-  { title: "Dashboard", href: "/", icon: LayoutDashboard, roles: ["admin"] },
-  { title: "Counter POS", href: "/kot", icon: ReceiptText, roles: ["admin", "counter"] },
-  { title: "Orders (Live)", href: "/orders", icon: ShoppingBag, roles: ["admin", "kitchen"] },
-  { title: "POS Orders", href: "/orders/pos", icon: ClipboardList, roles: ["admin", "kitchen", "counter"] },
-  { title: "Cancelled Orders", href: "/orders/cancelled", icon: Ban, roles: ["admin"] },
-  { title: "Reports", href: "/reports", icon: BarChart3, roles: ["admin"] },
-  { title: "Customers", href: "/customers", icon: Users, roles: ["admin"] },
-  { title: "Kitchen Prep", href: "/inventory-prep", icon: ChefHat, roles: ["admin"] },
-  { title: "Products", href: "/products", icon: UtensilsCrossed, roles: ["admin"] },
-  { title: "Add-ons", href: "/addons", icon: PlusCircle, roles: ["admin"] },
-  { title: "Categories", href: "/categories", icon: FolderOpen, roles: ["admin"] },
-  { title: "Order Windows", href: "/order-windows", icon: Clock, roles: ["admin"] },
-  { title: "Dispatch Windows", href: "/dispatch-windows", icon: Truck, roles: ["admin"] },
-  { title: "Order types", href: "/order-settings", icon: Store, roles: ["admin"] },
-  { title: "Weekly Off", href: "/weekly-off", icon: CalendarOff, roles: ["admin"] },
-  { title: "Holidays", href: "/holidays", icon: CalendarDays, roles: ["admin"] },
-  { title: "FAQs", href: "/faqs", icon: HelpCircle, roles: ["admin"] },
+  {
+    label: "Main Menu",
+    items: [
+      { title: "Dashboard", href: "/", icon: LayoutDashboard, roles: ["admin"] },
+      { title: "Counter POS", href: "/kot", icon: ReceiptText, roles: ["admin", "counter"] },
+      { title: "Orders (Live)", href: "/orders", icon: ShoppingBag, roles: ["admin", "kitchen"] },
+      { title: "POS Orders", href: "/orders/pos", icon: ClipboardList, roles: ["admin", "kitchen", "counter"] },
+      { title: "Cancelled Orders", href: "/orders/cancelled", icon: Ban, roles: ["admin"] },
+      { title: "Reports", href: "/reports", icon: BarChart3, roles: ["admin"] },
+      { title: "Customers", href: "/customers", icon: Users, roles: ["admin"] },
+    ],
+  },
+  {
+    label: "Menu & Kitchen",
+    items: [
+      { title: "Kitchen Prep", href: "/inventory-prep", icon: ChefHat, roles: ["admin"] },
+      { title: "Products", href: "/products", icon: UtensilsCrossed, roles: ["admin"] },
+      { title: "Add-ons", href: "/addons", icon: PlusCircle, roles: ["admin"] },
+      { title: "Categories", href: "/categories", icon: FolderOpen, roles: ["admin"] },
+      { title: "FAQs", href: "/faqs", icon: HelpCircle, roles: ["admin"] },
+    ],
+  },
+  {
+    label: "Schedule & Store",
+    items: [
+      { title: "Order Windows", href: "/order-windows", icon: Clock, roles: ["admin"] },
+      { title: "Dispatch Windows", href: "/dispatch-windows", icon: Truck, roles: ["admin"] },
+      { title: "Order types", href: "/order-settings", icon: Store, roles: ["admin"] },
+      { title: "Weekly Off", href: "/weekly-off", icon: CalendarOff, roles: ["admin"] },
+      { title: "Holidays", href: "/holidays", icon: CalendarDays, roles: ["admin"] },
+    ],
+  },
 ];
+
+const allNavItems = navGroups.flatMap((g) => g.items);
 
 function getDefaultRouteForRole(role: AdminRole): string {
   if (role === "counter") return "/kot";
@@ -97,7 +117,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { admin, isLoading, isAuthenticated, logout } = useAuth();
   const role: AdminRole | null = admin?.role ?? null;
   const homeRoute = role ? getDefaultRouteForRole(role) : "/login";
-  const visibleNavItems = role ? navItems.filter((item) => item.roles.includes(role)) : [];
+  const visibleNavGroups = role
+    ? navGroups
+        .map((group) => ({
+          ...group,
+          items: group.items.filter((item) => item.roles.includes(role)),
+        }))
+        .filter((group) => group.items.length > 0)
+    : [];
   const isRouteAllowed = role ? isRouteAllowedForRole(pathname, role) : false;
 
   useEffect(() => {
@@ -127,14 +154,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <OrderEventsProvider>
       <SidebarProvider>
-        <Sidebar variant="inset">
-          <SidebarHeader>
+        <Sidebar variant="sidebar">
+          <SidebarHeader className="px-3 pt-4 pb-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" render={<Link href={homeRoute} />}>
-                  <div className="grid flex-1 text-left text-sm leading-tight px-1">
-                    <span className="truncate font-bold text-base text-foreground tracking-tight">Nepali Tales</span>
-                    <span className="truncate text-xs text-muted-foreground capitalize">
+                <SidebarMenuButton size="lg" render={<Link href={homeRoute} />} className="hover:bg-transparent">
+                  <div className="grid flex-1 text-left leading-tight px-1">
+                    <span className="truncate font-bold text-lg text-foreground tracking-tight">Nepali Tales</span>
+                    <span className="truncate text-[11px] text-muted-foreground capitalize">
                       {role === "admin" ? "Admin Panel" : `${role} Panel`}
                     </span>
                   </div>
@@ -143,26 +170,38 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SidebarMenu>
           </SidebarHeader>
 
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Management</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {visibleNavItems.map((item) => (
-                    <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton
-                        render={<Link href={item.href} />}
-                        isActive={pathname === item.href}
-                        tooltip={item.title}
-                      >
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
+          <SidebarContent className="px-2">
+            {visibleNavGroups.map((group) => (
+              <SidebarGroup key={group.label} className="py-1.5">
+                <SidebarGroupLabel className="text-[11px] font-medium text-muted-foreground/80 px-2.5">
+                  {group.label}
+                </SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {group.items.map((item) => {
+                      const active = pathname === item.href;
+                      return (
+                        <SidebarMenuItem key={item.href}>
+                          <SidebarMenuButton
+                            render={<Link href={item.href} />}
+                            isActive={active}
+                            tooltip={item.title}
+                            className={
+                              active
+                                ? "bg-white text-foreground font-semibold shadow-xs border border-border/60 rounded-xl"
+                                : "text-muted-foreground hover:text-foreground hover:bg-neutral-200/50 rounded-xl"
+                            }
+                          >
+                            <item.icon className="size-4" />
+                            <span>{item.title}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      );
+                    })}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            ))}
           </SidebarContent>
 
           <SidebarFooter>
@@ -204,7 +243,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <SidebarTrigger className="-ml-1" />
               <Separator orientation="vertical" className="mr-2 h-4" />
               <h1 className="text-sm font-medium">
-                {navItems.find((item) => item.href === pathname)?.title || "Dashboard"}
+                {allNavItems.find((item) => item.href === pathname)?.title || "Dashboard"}
               </h1>
             </div>
             <div className="flex items-center gap-2">
