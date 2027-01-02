@@ -725,10 +725,10 @@ export default function DashboardPage() {
             {loading || chartLoading ? (
               <div className="space-y-4 flex-1">
                 <Skeleton className="h-[116px] w-full rounded-xl" />
-                <Skeleton className="h-[168px] w-full rounded-xl" />
+                <Skeleton className="h-[204px] w-full rounded-xl" />
               </div>
             ) : !featuredProduct ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center space-y-2 text-neutral-500 min-h-[300px]">
+              <div className="flex-1 flex flex-col items-center justify-center text-center space-y-2 text-neutral-500 min-h-[336px]">
                 <UtensilsCrossed className="h-8 w-8 text-neutral-300" />
                 <p className="text-sm font-medium text-neutral-800">No sales recorded yet</p>
               </div>
@@ -754,9 +754,9 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Compact Ranked List (Fixed Row & Container Height) */}
-                <div className="space-y-1.5 h-[168px]">
-                  {topProducts.slice(0, 4).map((p, idx) => (
+                {/* Compact Ranked List (Fixed Row & Container Height for Top 5) */}
+                <div className="space-y-1.5 h-[204px]">
+                  {topProducts.slice(0, 5).map((p, idx) => (
                     <button
                       key={p.productId}
                       type="button"
