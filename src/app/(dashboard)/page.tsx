@@ -24,8 +24,8 @@ import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { OrderDetailsModal } from "@/components/orders/order-details-modal";
 import {
   ResponsiveContainer,
-  LineChart,
-  Line,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   Tooltip,
@@ -76,11 +76,17 @@ interface DashboardData {
 }
 
 const PERIOD_OPTIONS: Array<{ value: ReportPeriod; label: string }> = [
-  { value: "this_week", label: "7d" },
-  { value: "this_month", label: "30d" },
-  { value: "last_month", label: "Last mo" },
-  { value: "this_year", label: "1y" },
+  { value: "this_week", label: "This week" },
+  { value: "this_month", label: "This month" },
+  { value: "last_month", label: "Last month" },
+  { value: "this_year", label: "This year" },
 ];
+
+function formatCompactRupees(value: number): string {
+  if (value >= 100000) return `₹${(value / 100000).toFixed(1).replace(/\.0$/, "")}L`;
+  if (value >= 1000) return `₹${Math.round(value / 1000)}k`;
+  return `₹${value}`;
+}
 
 export default function DashboardPage() {
   const { admin } = useAuth();
@@ -284,6 +290,15 @@ export default function DashboardPage() {
   const safeSpotlightIdx = topProducts.length > 0 ? spotlightIndex % topProducts.length : 0;
   const featuredProduct = topProducts[safeSpotlightIdx] || null;
 
+  const bestDay = useMemo(() => {
+    const pts = data?.timeline || [];
+    if (pts.length === 0) return null;
+    return pts.reduce(
+      (best, cur) => (cur.revenue > best.revenue ? cur : best),
+      pts[0]!
+    );
+  }, [data?.timeline]);
+
   const handlePrevSpotlight = () => {
     if (topProducts.length === 0) return;
     setSpotlightIndex((prev) => (prev - 1 + topProducts.length) % topProducts.length);
@@ -446,7 +461,9 @@ export default function DashboardPage() {
           <div className="lg:col-span-4 space-y-5">
             <div className="space-y-1">
               <h3 className="text-lg font-semibold text-neutral-900">Your sales report</h3>
-              <p className="text-xs text-neutral-500">Revenue and order volume overview</p>
+              <p className="text-xs text-neutral-500">
+                {period === "this_year" ? "Monthly sales totals" : "Daily sales totals"}
+              </p>
             </div>
 
             <div className="space-y-2">
@@ -457,17 +474,27 @@ export default function DashboardPage() {
                   ₹{(data?.monthlyRevenue ?? 0).toLocaleString("en-IN")}
                 </div>
               )}
-              <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                  <TrendingUp className="h-2.5 w-2.5" />
-                </span>
-                <span>
-                  Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")} per order ({data?.paidOrdersCount ?? 0} paid)
-                </span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                    <TrendingUp className="h-2.5 w-2.5" />
+                  </span>
+                  <span>
+                    Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")} per order ({data?.paidOrdersCount ?? 0} orders)
+                  </span>
+                </div>
+                {bestDay && bestDay.revenue > 0 && (
+                  <p className="text-xs text-neutral-500 pl-5.5">
+                    Best day:{" "}
+                    <span className="font-semibold text-neutral-800">
+                      {bestDay.label} (₹{bestDay.revenue.toLocaleString("en-IN")})
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
               {PERIOD_OPTIONS.map((opt) => {
                 const active = period === opt.value;
                 return (
@@ -488,20 +515,13 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Right smooth dual-line chart */}
+          {/* Right clean bar chart */}
           <div className="lg:col-span-8">
-            <div className="flex items-center justify-end gap-4 mb-2 text-xs text-neutral-500">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#4F709C]" />
-                Revenue (₹)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#D99B52]" />
-                Orders
-              </span>
+            <div className="flex items-center justify-between mb-3 text-xs text-neutral-500">
+              <span>Hover any bar to see sales &amp; orders</span>
               <Link
                 href="/reports"
-                className="inline-flex items-center gap-1 text-neutral-700 hover:text-neutral-900 font-medium ml-2"
+                className="inline-flex items-center gap-1 text-neutral-700 hover:text-neutral-900 font-medium"
               >
                 Full report <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -512,13 +532,13 @@ export default function DashboardPage() {
                 <Skeleton className="h-full w-full rounded-xl" />
               ) : !data?.timeline || data.timeline.length === 0 ? (
                 <div className="h-full flex items-center justify-center rounded-xl bg-[#F7F8FA] text-xs text-neutral-500">
-                  No timeline data for this period yet
+                  No sales recorded for this period yet
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
+                  <BarChart
                     data={data.timeline}
-                    margin={{ top: 12, right: 12, left: 0, bottom: 0 }}
+                    margin={{ top: 8, right: 8, left: -12, bottom: 0 }}
                   >
                     <CartesianGrid
                       strokeDasharray="3 3"
@@ -530,55 +550,40 @@ export default function DashboardPage() {
                       axisLine={false}
                       tickLine={false}
                       tick={{ fontSize: 11, fill: "#6B7280" }}
-                      dy={8}
+                      dy={6}
                     />
-                    <YAxis yAxisId="rev" hide />
-                    <YAxis yAxisId="ord" orientation="right" hide />
+                    <YAxis
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 11, fill: "#6B7280" }}
+                      tickFormatter={formatCompactRupees}
+                      width={52}
+                    />
                     <Tooltip
-                      cursor={{ stroke: "#CBD5E1", strokeDasharray: "3 3" }}
+                      cursor={{ fill: "#F3F4F6" }}
                       content={({ active, payload, label }) => {
                         if (!active || !payload || payload.length === 0) return null;
                         const point = payload[0]?.payload as ReportTimelinePoint;
                         return (
                           <div className="rounded-xl bg-[#111827] text-white px-3.5 py-2.5 shadow-lg text-xs space-y-1">
-                            <div className="font-semibold text-neutral-200">{label}</div>
-                            <div className="flex items-center gap-2">
-                              <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
-                              <span className="font-mono font-semibold">
-                                ₹{(point?.revenue ?? 0).toLocaleString("en-IN")}
-                              </span>
-                              <span className="text-neutral-400">Revenue</span>
+                            <div className="font-semibold text-neutral-300">{label}</div>
+                            <div className="text-sm font-bold font-mono text-white">
+                              ₹{(point?.revenue ?? 0).toLocaleString("en-IN")}
                             </div>
-                            <div className="flex items-center gap-2">
-                              <span className="h-2 w-2 rounded-full bg-[#FBBF24]" />
-                              <span className="font-mono font-semibold">
-                                {point?.orders ?? 0}
-                              </span>
-                              <span className="text-neutral-400">Orders</span>
+                            <div className="text-neutral-300">
+                              {point?.orders ?? 0} {point?.orders === 1 ? "order" : "orders"}
                             </div>
                           </div>
                         );
                       }}
                     />
-                    <Line
-                      yAxisId="rev"
-                      type="monotone"
+                    <Bar
                       dataKey="revenue"
-                      stroke="#4F709C"
-                      strokeWidth={2.5}
-                      dot={false}
-                      activeDot={{ r: 5, fill: "#4F709C", stroke: "#fff", strokeWidth: 2 }}
+                      fill="#1F2937"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={28}
                     />
-                    <Line
-                      yAxisId="ord"
-                      type="monotone"
-                      dataKey="orders"
-                      stroke="#D99B52"
-                      strokeWidth={2}
-                      dot={false}
-                      activeDot={{ r: 4, fill: "#D99B52", stroke: "#fff", strokeWidth: 2 }}
-                    />
-                  </LineChart>
+                  </BarChart>
                 </ResponsiveContainer>
               )}
             </div>
