@@ -8,52 +8,52 @@ const STATUS_CONFIG: Record<
   pending_payment: {
     label: "Payment Pending",
     variant: "outline",
-    className: "border-yellow-500/50 text-yellow-500 bg-yellow-500/10",
+    className: "border-yellow-300 text-yellow-800 bg-yellow-50",
   },
   placed: {
     label: "Order Placed",
     variant: "default",
-    className: "bg-blue-600 hover:bg-blue-700 text-white",
+    className: "bg-blue-600 hover:bg-blue-700 text-white border-transparent",
   },
   preparing: {
     label: "Preparing",
     variant: "secondary",
-    className: "bg-amber-500/15 text-amber-500 border border-amber-500/30",
+    className: "bg-amber-50 text-amber-800 border border-amber-300",
   },
   ready: {
     label: "Ready & Packed",
     variant: "default",
-    className: "bg-indigo-600 hover:bg-indigo-700 text-white font-medium",
+    className: "bg-indigo-600 hover:bg-indigo-700 text-white border-transparent font-medium",
   },
   porter_booked: {
     label: "Dispatched",
     variant: "default",
-    className: "bg-emerald-600 hover:bg-emerald-700 text-white font-medium",
+    className: "bg-emerald-600 hover:bg-emerald-700 text-white border-transparent font-medium",
   },
   porter_failed: {
     label: "Dispatch Pending",
     variant: "secondary",
-    className: "bg-amber-500/15 text-amber-400 border border-amber-500/30",
+    className: "bg-amber-50 text-amber-800 border border-amber-300",
   },
   out_for_delivery: {
     label: "Out for Delivery",
     variant: "secondary",
-    className: "bg-sky-500/15 text-sky-400 border border-sky-500/30",
+    className: "bg-sky-50 text-sky-800 border border-sky-300",
   },
   delivered: {
     label: "Completed",
     variant: "outline",
-    className: "border-emerald-500/50 text-emerald-400 bg-emerald-500/10",
+    className: "border-emerald-300 text-emerald-800 bg-emerald-50",
   },
   cancelled_by_customer: {
     label: "Cancelled by Customer",
     variant: "outline",
-    className: "border-zinc-500/50 text-zinc-400 bg-zinc-500/10",
+    className: "border-zinc-300 text-zinc-700 bg-zinc-100",
   },
   cancelled_by_admin: {
     label: "Cancelled by Kitchen",
     variant: "destructive",
-    className: "bg-rose-950/50 border border-rose-800 text-rose-300",
+    className: "bg-rose-50 border border-rose-300 text-rose-800",
   },
 };
 

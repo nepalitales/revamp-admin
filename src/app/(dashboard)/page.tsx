@@ -247,145 +247,142 @@ export default function DashboardPage() {
   // Quick navigation modules grouped logically for the admin
   const quickNavGroups = [
     {
-      group: "Live Kitchen & Orders",
-      badge: "Core Operations",
+      group: "Kitchen & Orders",
       items: [
         {
           title: "Live Orders Board",
-          description: "Incoming live orders pipeline, cooking timers, receipts & delivery dispatching.",
+          subtitle: "Cooking timers & dispatch",
           href: "/orders",
           icon: ShoppingBag,
-          color: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-          statBadge: data ? `${data.activeOrdersCount} in progress` : undefined,
+          color: "text-blue-700 bg-blue-50 border-blue-200",
+          statBadge: data ? `${data.activeOrdersCount} active` : undefined,
           badgeVariant: "default" as const,
         },
         {
           title: "Cancelled Orders",
-          description: "Review cancelled tickets, customer cancellation reasons, and process refunds.",
+          subtitle: "Reasons & refunds",
           href: "/orders/cancelled",
           icon: Ban,
-          color: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+          color: "text-rose-700 bg-rose-50 border-rose-200",
           statBadge: data ? `${data.cancelledOrdersCount} cancelled` : undefined,
           badgeVariant: "outline" as const,
         },
         {
           title: "Reports & Analytics",
-          description: "Explore gross revenue, daily trends, volume charts, and top-selling momo items.",
+          subtitle: "Revenue & item trends",
           href: "/reports",
           icon: BarChart3,
-          color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-          statBadge: "Daily & Monthly",
+          color: "text-emerald-700 bg-emerald-50 border-emerald-200",
+          statBadge: "Monthly",
           badgeVariant: "outline" as const,
         },
         {
           title: "Customers",
-          description: "Retention analytics, repeat purchase trends, loyalty tiers, and order history.",
+          subtitle: "Retention & order history",
           href: "/customers",
           icon: Users,
-          color: "text-teal-400 bg-teal-500/10 border-teal-500/20",
-          statBadge: "Retention",
+          color: "text-teal-700 bg-teal-50 border-teal-200",
+          statBadge: "Directory",
           badgeVariant: "outline" as const,
         },
         {
           title: "Kitchen Prep",
-          description: "Calculate plate counts, veg vs non-veg breakdown, and batch prep schedules.",
+          subtitle: "Plate counts & batch sheet",
           href: "/inventory-prep",
           icon: ChefHat,
-          color: "text-orange-400 bg-orange-500/10 border-orange-500/20",
+          color: "text-orange-700 bg-orange-50 border-orange-200",
           statBadge: "Prep Sheet",
           badgeVariant: "outline" as const,
         },
       ],
     },
     {
-      group: "Menu & Storefront Catalog",
-      badge: "Food Catalog",
+      group: "Menu & Storefront",
       items: [
         {
           title: "Menu Products",
-          description: "Manage momos & specialties, update pricing, spice levels, and stock availability.",
+          subtitle: "Pricing, spice & stock",
           href: "/products",
           icon: UtensilsCrossed,
-          color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-          statBadge: data ? `${data.productsCount} active items` : undefined,
+          color: "text-amber-700 bg-amber-50 border-amber-200",
+          statBadge: data ? `${data.productsCount} items` : undefined,
           badgeVariant: "outline" as const,
         },
         {
           title: "Add-ons",
-          description: "Manage extra chutneys, dips, and beverages available alongside menu items.",
+          subtitle: "Chutneys, dips & drinks",
           href: "/addons",
           icon: PlusCircle,
-          color: "text-lime-400 bg-lime-500/10 border-lime-500/20",
-          statBadge: "Extras & Dips",
+          color: "text-lime-700 bg-lime-50 border-lime-200",
+          statBadge: "Extras",
           badgeVariant: "outline" as const,
         },
         {
           title: "Categories",
-          description: "Organize food categories (Steamed, Fried, Jhol, Platters) for the customer app.",
+          subtitle: "Storefront menu groups",
           href: "/categories",
           icon: FolderOpen,
-          color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
-          statBadge: data ? `${data.categoriesCount} categories` : undefined,
+          color: "text-purple-700 bg-purple-50 border-purple-200",
+          statBadge: data ? `${data.categoriesCount} groups` : undefined,
           badgeVariant: "outline" as const,
         },
         {
           title: "Customer FAQs",
-          description: "Manage frequently asked questions regarding food, packaging, and delivery policies.",
+          subtitle: "Delivery & food policies",
           href: "/faqs",
           icon: HelpCircle,
-          color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
-          statBadge: "Help Center",
+          color: "text-cyan-700 bg-cyan-50 border-cyan-200",
+          statBadge: "Help",
           badgeVariant: "outline" as const,
         },
       ],
     },
     {
-      group: "Kitchen Hours & Logistics",
-      badge: "Store Schedule",
+      group: "Hours & Logistics",
       items: [
         {
           title: "Order Intake Windows",
-          description: "Configure hours when customers are allowed to place orders on the app.",
+          subtitle: data?.todayOrderWindowSummary ? `Today: ${data.todayOrderWindowSummary}` : "Ordering hours",
           href: "/order-windows",
           icon: Clock,
-          color: "text-sky-400 bg-sky-500/10 border-sky-500/20",
-          statBadge: data?.isTodayWeeklyOff ? "Closed Today" : "Intake Hours",
+          color: "text-sky-700 bg-sky-50 border-sky-200",
+          statBadge: data?.isTodayWeeklyOff ? "Closed" : "Active",
           badgeVariant: "outline" as const,
         },
         {
           title: "Dispatch Windows",
-          description: "Manage next-day delivery slots, time intervals, and kitchen capacities.",
+          subtitle: "Delivery slots & caps",
           href: "/dispatch-windows",
           icon: Truck,
-          color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
-          statBadge: data ? `${data.todayDispatchSlotCount} slots today` : undefined,
+          color: "text-indigo-700 bg-indigo-50 border-indigo-200",
+          statBadge: data ? `${data.todayDispatchSlotCount} today` : undefined,
           badgeVariant: "outline" as const,
         },
         {
           title: "Order Types",
-          description: "Configure store pickup vs doorstep delivery availability and pickup instructions.",
+          subtitle: "Pickup & delivery rules",
           href: "/order-settings",
           icon: Store,
-          color: "text-violet-400 bg-violet-500/10 border-violet-500/20",
+          color: "text-violet-700 bg-violet-50 border-violet-200",
           statBadge: "Fulfillment",
           badgeVariant: "outline" as const,
         },
         {
           title: "Weekly Off Days",
-          description: "Set scheduled weekly closure days when the kitchen does not take orders.",
+          subtitle: "Scheduled closure days",
           href: "/weekly-off",
           icon: CalendarOff,
-          color: "text-orange-400 bg-orange-500/10 border-orange-500/20",
-          statBadge: data?.weeklyOffDays?.length ? `${data.weeklyOffDays.length} day(s) off` : "Open 7 Days",
+          color: "text-orange-700 bg-orange-50 border-orange-200",
+          statBadge: data?.weeklyOffDays?.length ? `${data.weeklyOffDays.length} off` : "Open 7d",
           badgeVariant: "outline" as const,
         },
         {
           title: "Holiday Calendar",
-          description: "Block ordering on national festivals, kitchen maintenance, or special occasions.",
+          subtitle: "Festival & special closures",
           href: "/holidays",
           icon: CalendarDays,
-          color: "text-pink-400 bg-pink-500/10 border-pink-500/20",
-          statBadge: "Holiday Closures",
+          color: "text-pink-700 bg-pink-50 border-pink-200",
+          statBadge: "Holidays",
           badgeVariant: "outline" as const,
         },
       ],
@@ -409,17 +406,17 @@ export default function DashboardPage() {
           {data?.isTodayWeeklyOff ? (
             <Badge
               variant="outline"
-              className="border-amber-500/30 text-amber-400 bg-amber-500/10 text-xs py-1 px-2.5 gap-1.5"
+              className="border-amber-300 text-amber-800 bg-amber-50 text-xs py-1 px-2.5 gap-1.5 font-medium"
             >
-              <CalendarOff className="h-3.5 w-3.5" />
+              <CalendarOff className="h-3.5 w-3.5 text-amber-700" />
               Weekly off today
             </Badge>
           ) : (
             <Badge
               variant="outline"
-              className="border-emerald-500/30 text-emerald-500 bg-emerald-500/10 text-xs py-1 px-2.5 gap-1.5"
+              className="border-emerald-300 text-emerald-800 bg-emerald-50 text-xs py-1 px-2.5 gap-1.5 font-medium"
             >
-              <CheckCircle2 className="h-3.5 w-3.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
               Kitchen active
             </Badge>
           )}
@@ -427,13 +424,13 @@ export default function DashboardPage() {
           {isConnected ? (
             <Badge
               variant="outline"
-              className="border-emerald-500/30 text-emerald-500 bg-emerald-500/10 text-xs py-1 px-2.5 gap-1.5"
+              className="border-emerald-300 text-emerald-800 bg-emerald-50 text-xs py-1 px-2.5 gap-1.5 font-medium"
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Live sync
             </Badge>
           ) : (
-            <Badge variant="outline" className="text-muted-foreground text-xs py-1 px-2.5">
+            <Badge variant="outline" className="text-muted-foreground bg-card text-xs py-1 px-2.5">
               Syncing...
             </Badge>
           )}
@@ -441,35 +438,19 @@ export default function DashboardPage() {
           <Link href="/orders">
             <Button size="sm" className="text-xs h-8 gap-1.5">
               <ShoppingBag className="h-3.5 w-3.5" />
-              Live orders
+              Open orders board
+            </Button>
+          </Link>
+          <Link href="/inventory-prep">
+            <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 bg-card">
+              <ChefHat className="h-3.5 w-3.5" />
+              Prep sheet
             </Button>
           </Link>
           <Link href="/reports">
-            <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5">
+            <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 bg-card">
               <BarChart3 className="h-3.5 w-3.5" />
               Reports
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* ─── Kitchen operations banner ──────────────────────────── */}
-      <div className="rounded-xl border border-border/60 bg-card p-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h3 className="text-base font-semibold flex items-center gap-2">
-              <ChefHat className="h-4 w-4 text-muted-foreground" />
-              Kitchen orders and delivery
-            </h3>
-            <p className="text-sm text-muted-foreground max-w-xl">
-              Orders appear in real time. Advance them through cooking, ready, and delivery.
-            </p>
-          </div>
-
-          <Link href="/orders" className="shrink-0">
-            <Button size="sm" className="text-xs gap-2">
-              Open orders board
-              <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
         </div>
@@ -479,11 +460,13 @@ export default function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Active orders */}
         <Link href="/orders" className="group">
-          <Card className="h-full border-border/60 py-0 gap-0 transition-colors hover:border-primary/40">
+          <Card className="h-full border-border shadow-xs py-0 gap-0 transition-all hover:border-neutral-400 hover:shadow-sm">
             <CardContent className="p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span>Active orders</span>
-                <ShoppingBag className="h-3.5 w-3.5" />
+                <div className="p-1.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+                  <ShoppingBag className="h-3.5 w-3.5" />
+                </div>
               </div>
               {loading ? (
                 <Skeleton className="h-8 w-20" />
@@ -492,20 +475,30 @@ export default function DashboardPage() {
                   {data?.activeOrdersCount ?? 0}
                 </div>
               )}
-              <p className="text-[11px] text-muted-foreground tabular-nums">
-                {data?.placedCount ?? 0} placed · {data?.preparingCount ?? 0} cooking · {data?.readyCount ?? 0} ready
-              </p>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium tabular-nums">
+                <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
+                  {data?.placedCount ?? 0} placed
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                  {data?.preparingCount ?? 0} cooking
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">
+                  {data?.readyCount ?? 0} ready
+                </span>
+              </div>
             </CardContent>
           </Card>
         </Link>
 
-        {/* This month&apos;s revenue */}
+        {/* This month's revenue */}
         <Link href="/reports" className="group">
-          <Card className="h-full border-border/60 py-0 gap-0 transition-colors hover:border-emerald-500/30">
+          <Card className="h-full border-border shadow-xs py-0 gap-0 transition-all hover:border-neutral-400 hover:shadow-sm">
             <CardContent className="p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span>This month&apos;s revenue</span>
-                <IndianRupee className="h-3.5 w-3.5 text-emerald-500" />
+                <div className="p-1.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <IndianRupee className="h-3.5 w-3.5" />
+                </div>
               </div>
               {loading ? (
                 <Skeleton className="h-8 w-24" />
@@ -514,8 +507,8 @@ export default function DashboardPage() {
                   ₹{(data?.monthlyRevenue ?? 0).toLocaleString("en-IN")}
                 </div>
               )}
-              <p className="text-[11px] text-muted-foreground tabular-nums">
-                Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")} · {data?.paidOrdersCount ?? 0} orders
+              <p className="text-xs text-muted-foreground tabular-nums">
+                Avg <span className="font-semibold text-foreground">₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")}</span> · {data?.paidOrdersCount ?? 0} paid orders
               </p>
             </CardContent>
           </Card>
@@ -523,11 +516,13 @@ export default function DashboardPage() {
 
         {/* Menu */}
         <Link href="/products" className="group">
-          <Card className="h-full border-border/60 py-0 gap-0 transition-colors hover:border-amber-500/30">
+          <Card className="h-full border-border shadow-xs py-0 gap-0 transition-all hover:border-neutral-400 hover:shadow-sm">
             <CardContent className="p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span>Menu items</span>
-                <UtensilsCrossed className="h-3.5 w-3.5" />
+                <div className="p-1.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+                  <UtensilsCrossed className="h-3.5 w-3.5" />
+                </div>
               </div>
               {loading ? (
                 <Skeleton className="h-8 w-20" />
@@ -536,8 +531,8 @@ export default function DashboardPage() {
                   {data?.productsCount ?? 0}
                 </div>
               )}
-              <p className="text-[11px] text-muted-foreground tabular-nums">
-                Across {data?.categoriesCount ?? 0} categories
+              <p className="text-xs text-muted-foreground tabular-nums">
+                Across <span className="font-semibold text-foreground">{data?.categoriesCount ?? 0}</span> active categories
               </p>
             </CardContent>
           </Card>
@@ -545,11 +540,13 @@ export default function DashboardPage() {
 
         {/* Dispatch */}
         <Link href="/dispatch-windows" className="group">
-          <Card className="h-full border-border/60 py-0 gap-0 transition-colors hover:border-indigo-500/30">
+          <Card className="h-full border-border shadow-xs py-0 gap-0 transition-all hover:border-neutral-400 hover:shadow-sm">
             <CardContent className="p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span>Dispatch slots today</span>
-                <Truck className="h-3.5 w-3.5" />
+                <div className="p-1.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <Truck className="h-3.5 w-3.5" />
+                </div>
               </div>
               {loading ? (
                 <Skeleton className="h-8 w-20" />
@@ -558,8 +555,8 @@ export default function DashboardPage() {
                   {data?.todayDispatchSlotCount ?? 0}
                 </div>
               )}
-              <p className="text-[11px] text-muted-foreground">
-                {data?.todayDispatchSpan || "Not set"}
+              <p className="text-xs text-muted-foreground tabular-nums">
+                {data?.todayDispatchSpan || "Not set"} · Intake {data?.todayOrderWindowSummary || "Closed"}
               </p>
             </CardContent>
           </Card>
@@ -569,28 +566,28 @@ export default function DashboardPage() {
       {/* ─── Middle Section: Live Orders Pipeline & Top Sellers ──────── */}
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left Column (7 cols): Recent Orders & Live Kitchen Pipeline */}
-        <Card className="lg:col-span-7 border-border/60 py-0 gap-0">
-          <CardHeader className="p-5 pb-3 flex flex-row items-center justify-between space-y-0 border-b border-border/60">
-            <div className="space-y-1">
+        <Card className="lg:col-span-7 border-border shadow-xs py-0 gap-0">
+          <CardHeader className="p-5 pb-3.5 flex flex-row items-center justify-between space-y-0 border-b border-border">
+            <div className="space-y-0.5">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Activity className="h-4 w-4 text-primary" />
+                <Activity className="h-4 w-4 text-foreground" />
                 <span>Recent orders</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Latest orders in the kitchen queue
+                Click any order to inspect ticket details
               </CardDescription>
             </div>
             <Link href="/orders">
-              <Button variant="ghost" size="sm" className="text-xs gap-1 h-8">
+              <Button variant="outline" size="sm" className="text-xs gap-1 h-7">
                 View all
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
           </CardHeader>
 
-          <CardContent className="p-5 pt-3">
+          <CardContent className="p-3">
             {loading ? (
-              <div className="space-y-2">
+              <div className="space-y-2 p-2">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <Skeleton key={i} className="h-14 w-full rounded-lg" />
                 ))}
@@ -604,12 +601,12 @@ export default function DashboardPage() {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-border/60">
+              <div className="divide-y divide-border">
                 {data.recentOrders.slice(0, 5).map((order) => (
                   <div
                     key={order.id}
                     onClick={() => handleOpenOrderModal(order)}
-                    className="py-3 flex items-center justify-between gap-3 hover:bg-muted/30 px-2 rounded-lg cursor-pointer transition-colors"
+                    className="py-3 px-2.5 flex items-center justify-between gap-3 hover:bg-muted/70 rounded-lg cursor-pointer transition-colors"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2">
@@ -644,11 +641,11 @@ export default function DashboardPage() {
         </Card>
 
         {/* Right Column (5 cols): Top Products Leaderboard */}
-        <Card className="lg:col-span-5 border-border/60 py-0 gap-0">
-          <CardHeader className="p-5 pb-3 flex flex-row items-center justify-between space-y-0 border-b border-border/60">
-            <div className="space-y-1">
+        <Card className="lg:col-span-5 border-border shadow-xs py-0 gap-0">
+          <CardHeader className="p-5 pb-3.5 flex flex-row items-center justify-between space-y-0 border-b border-border">
+            <div className="space-y-0.5">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Flame className="h-4 w-4 text-amber-400" />
+                <Flame className="h-4 w-4 text-amber-600" />
                 <span>Top selling items</span>
               </CardTitle>
               <CardDescription className="text-xs">
@@ -656,14 +653,14 @@ export default function DashboardPage() {
               </CardDescription>
             </div>
             <Link href="/reports">
-              <Button variant="ghost" size="sm" className="text-xs gap-1 h-8">
+              <Button variant="outline" size="sm" className="text-xs gap-1 h-7">
                 Analytics
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
           </CardHeader>
 
-          <CardContent className="p-5 pt-4">
+          <CardContent className="p-5">
             {loading ? (
               <div className="space-y-2">
                 {Array.from({ length: 4 }).map((_, i) => (
@@ -679,7 +676,7 @@ export default function DashboardPage() {
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {data.topProducts.map((p, idx) => {
                   const maxRevenue = data.topProducts[0]?.revenueGenerated || 1;
                   const percent = Math.min(100, Math.round((p.revenueGenerated / maxRevenue) * 100));
@@ -694,17 +691,17 @@ export default function DashboardPage() {
                           <span className="font-medium text-foreground truncate">{p.productName}</span>
                         </div>
                         <div className="flex items-center gap-2 shrink-0 font-mono tabular-nums">
-                          <Badge variant="outline" className="text-[10px] py-0 px-1.5 font-mono">
+                          <Badge variant="secondary" className="text-[10px] py-0 px-1.5 font-mono text-foreground">
                             {p.quantitySold} sold
                           </Badge>
-                          <span className="font-semibold text-emerald-400">
+                          <span className="font-semibold text-emerald-700">
                             ₹{p.revenueGenerated.toLocaleString("en-IN")}
                           </span>
                         </div>
                       </div>
-                      <div className="h-1.5 w-full bg-muted/60 rounded-full overflow-hidden">
+                      <div className="h-2 w-full bg-neutral-200 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-emerald-500 rounded-full transition-[width] duration-500"
+                          className="h-full bg-neutral-800 rounded-full transition-[width] duration-500"
                           style={{ width: `${percent}%` }}
                         />
                       </div>
@@ -717,21 +714,19 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* ─── Management Hub & Quick Links (All Tabs) ─────────────────── */}
-      <div className="space-y-4 pt-2">
-        <div className="space-y-1">
-          <h3 className="text-base font-semibold flex items-center gap-2">
+      {/* ─── Quick Access Shortcuts ───────────────────────────────────── */}
+      <div className="space-y-4 pt-1">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <Compass className="h-4 w-4 text-muted-foreground" />
-            Management hub
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Direct access to operations, menu, and schedules
-          </p>
+            <h3 className="text-sm font-semibold text-foreground">Quick access</h3>
+          </div>
+          <span className="text-xs text-muted-foreground">Jump to any module</span>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {quickNavGroups.map((group) => (
-            <div key={group.group} className="space-y-3">
+            <div key={group.group} className="space-y-2.5">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-medium text-muted-foreground">
                   {group.group}
@@ -739,35 +734,36 @@ export default function DashboardPage() {
                 <Separator className="flex-1" />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {group.items.map((item) => (
                   <Link key={item.href} href={item.href} className="group">
-                    <Card className="h-full border-border/60 py-0 gap-0 transition-colors hover:border-primary/40 hover:bg-card">
-                      <CardContent className="p-4 flex items-start gap-3">
+                    <Card className="h-full border-border shadow-xs py-0 gap-0 transition-all hover:border-neutral-400 hover:shadow-sm">
+                      <CardContent className="p-3.5 flex items-center gap-3">
                         <div className={`p-2 rounded-lg border shrink-0 ${item.color}`}>
                           <item.icon className="h-4 w-4" />
                         </div>
 
-                        <div className="space-y-1 min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <h4 className="text-xs font-semibold text-foreground truncate">
                               {item.title}
                             </h4>
+                            <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                          </div>
+                          <div className="flex items-center justify-between gap-1.5">
+                            <p className="text-[11px] text-muted-foreground truncate">
+                              {item.subtitle}
+                            </p>
                             {item.statBadge && (
                               <Badge
                                 variant={item.badgeVariant}
-                                className="text-[10px] shrink-0 font-normal px-1.5 py-0"
+                                className="text-[10px] shrink-0 font-medium px-1.5 py-0 h-4"
                               >
                                 {item.statBadge}
                               </Badge>
                             )}
                           </div>
-                          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                            {item.description}
-                          </p>
                         </div>
-
-                        <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0 self-center" />
                       </CardContent>
                     </Card>
                   </Link>
