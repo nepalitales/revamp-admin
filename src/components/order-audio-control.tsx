@@ -4,11 +4,9 @@ import React, { useState } from "react";
 import {
   Volume2,
   VolumeX,
-  Volume1,
   Play,
   Check,
   Bell,
-  Sparkles,
 } from "lucide-react";
 import {
   Popover,
@@ -103,7 +101,7 @@ export function OrderAudioControl() {
             <div className="space-y-0.5">
               <div className="font-medium text-foreground">Play Sound on New Orders</div>
               <p className="text-[11px] text-muted-foreground">
-                Synthesized 3-tone kitchen alert chime
+                Plays a chime when new orders arrive
               </p>
             </div>
             <Switch
@@ -128,7 +126,11 @@ export function OrderAudioControl() {
               disabled={isPlayingTest}
               className="w-full justify-center gap-2 h-8 text-xs font-medium cursor-pointer"
             >
-              <Play className={`size-3.5 fill-current ${isPlayingTest ? "animate-spin" : ""}`} />
+              {isPlayingTest ? (
+                <Volume2 className="size-3.5 text-emerald-700 animate-pulse" />
+              ) : (
+                <Play className="size-3.5 fill-current" />
+              )}
               {isPlayingTest ? "Playing chime..." : "Test Chime Sound"}
             </Button>
           </div>
@@ -141,11 +143,11 @@ export function OrderAudioControl() {
             </div>
             <div className="grid grid-cols-3 gap-1.5">
               {[
-                { label: "Quiet", value: 0.4 },
-                { label: "Medium", value: 0.75 },
-                { label: "Loud", value: 1.0 },
+                { label: "Quiet", value: 0.4, match: (v: number) => v < 0.55 },
+                { label: "Medium", value: 0.75, match: (v: number) => v >= 0.55 && v < 0.92 },
+                { label: "Loud", value: 1.0, match: (v: number) => v >= 0.92 },
               ].map((lvl) => {
-                const isSelected = Math.abs(audioSettings.volume - lvl.value) < 0.08;
+                const isSelected = lvl.match(audioSettings.volume);
                 return (
                   <Button
                     key={lvl.label}
@@ -197,10 +199,7 @@ export function OrderAudioControl() {
 
           {/* Audio Engine Status Footer */}
           <div className="pt-1 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Sparkles className="size-2.5 text-primary" />
-              Web Audio Synthesizer
-            </span>
+            <span>Kitchen Alert Sound</span>
             <span>
               {isAudioUnlocked ? (
                 <span className="text-emerald-700 font-medium">Ready</span>
