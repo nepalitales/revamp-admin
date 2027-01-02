@@ -258,31 +258,32 @@ class OrderSoundManager {
   }
 
   /**
-   * Gentle descending 2-tone chime (A4 -> E4) when an order is cancelled by a customer.
+   * Soft 3-tone descending bell chime (G5 -> E5 -> C5) when an order is cancelled by a customer.
    */
   public async playCustomerCancelChime(overrideSettings?: Partial<AudioSettings>): Promise<boolean> {
     return this.playSequence(
       [
-        { freq: 440.0, duration: 0.35, vol: 0.85 },
-        { freq: 329.63, duration: 0.55, vol: 0.95 },
+        { freq: 783.99, duration: 0.32, vol: 0.7 },
+        { freq: 659.25, duration: 0.32, vol: 0.75 },
+        { freq: 523.25, duration: 0.6, vol: 0.85 },
       ],
-      0.16,
-      0.65,
+      0.13,
+      0.72,
       overrideSettings,
     );
   }
 
   /**
-   * Distinct low-mid double-tone alert (D4 -> B3) when an order is cancelled by kitchen/admin.
+   * Crisp double-tap bell chime (E5 -> E5) when an order is cancelled by kitchen/admin.
    */
   public async playAdminCancelChime(overrideSettings?: Partial<AudioSettings>): Promise<boolean> {
     return this.playSequence(
       [
-        { freq: 293.66, duration: 0.25, vol: 0.8, type: "triangle" },
-        { freq: 246.94, duration: 0.4, vol: 0.9, type: "triangle" },
+        { freq: 659.25, duration: 0.22, vol: 0.75 },
+        { freq: 659.25, duration: 0.48, vol: 0.9 },
       ],
-      0.14,
-      0.58,
+      0.15,
+      0.62,
       overrideSettings,
     );
   }
