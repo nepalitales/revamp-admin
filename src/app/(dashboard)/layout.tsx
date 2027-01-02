@@ -50,6 +50,7 @@ import {
   ChevronsUpDown,
   ReceiptText,
   ClipboardList,
+  ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -151,6 +152,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     router.push("/login");
   };
 
+  const activeGroup = navGroups.find((g) => g.items.some((item) => item.href === pathname));
+  const activeItem = allNavItems.find((item) => item.href === pathname);
+  const currentTitle = activeItem?.title || "Dashboard";
+  const isHome = pathname === homeRoute;
+  const homeLabel = role === "counter" ? "Counter POS" : role === "kitchen" ? "Orders (Live)" : "Dashboard";
+  const isOrderSubpage = pathname === "/orders/cancelled" || pathname === "/orders/pos";
+
   return (
     <OrderEventsProvider>
       <SidebarProvider>
@@ -180,7 +188,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   <SidebarMenu>
                     {group.items.map((item) => {
                       const active = pathname === item.href;
-                      return (
+                      const activeGroup = navGroups.find((g) => g.items.some((item) => item.href === pathname));
+  const activeItem = allNavItems.find((item) => item.href === pathname);
+  const currentTitle = activeItem?.title || "Dashboard";
+  const isHome = pathname === homeRoute;
+  const homeLabel = role === "counter" ? "Counter POS" : role === "kitchen" ? "Orders (Live)" : "Dashboard";
+  const isOrderSubpage = pathname === "/orders/cancelled" || pathname === "/orders/pos";
+
+  return (
                         <SidebarMenuItem key={item.href}>
                           <SidebarMenuButton
                             render={<Link href={item.href} />}
@@ -239,14 +254,53 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <SidebarInset>
           <header className="flex h-14 shrink-0 items-center justify-between border-b px-4 md:px-6">
-            <div className="flex items-center gap-2">
-              <SidebarTrigger className="-ml-1" />
-              <Separator orientation="vertical" className="mr-2 h-4" />
-              <h1 className="text-sm font-medium">
-                {allNavItems.find((item) => item.href === pathname)?.title || "Dashboard"}
-              </h1>
+            <div className="flex items-center gap-2 min-w-0">
+              <SidebarTrigger className="-ml-1 shrink-0" />
+              <Separator orientation="vertical" className="mr-2 h-4 shrink-0" />
+              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm min-w-0">
+                <Link
+                  href={homeRoute}
+                  className={
+                    isHome
+                      ? "font-semibold text-foreground truncate"
+                      : "text-muted-foreground hover:text-foreground transition-colors truncate"
+                  }
+                >
+                  {homeLabel}
+                </Link>
+
+                {!isHome && activeGroup && activeGroup.label !== "Main Menu" && (
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/70 shrink-0" />
+                    <span className="hidden sm:inline text-muted-foreground truncate">
+                      {activeGroup.label}
+                    </span>
+                  </>
+                )}
+
+                {!isHome && isOrderSubpage && (role === "admin" || role === "kitchen") && (
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/70 shrink-0" />
+                    <Link
+                      href="/orders"
+                      className="text-muted-foreground hover:text-foreground transition-colors truncate"
+                    >
+                      Orders
+                    </Link>
+                  </>
+                )}
+
+                {!isHome && (
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/70 shrink-0" />
+                    <span className="font-semibold text-foreground truncate">
+                      {currentTitle}
+                    </span>
+                  </>
+                )}
+              </nav>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <OrderAudioControl />
             </div>
           </header>
