@@ -41,7 +41,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
-  TrendingUp,
   ArrowUpRight,
   Flame,
   ChefHat,
@@ -95,7 +94,15 @@ export default function DashboardPage() {
   const [chartLoading, setChartLoading] = useState(false);
   const [period, setPeriod] = useState<ReportPeriod>("this_month");
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [spotlightIndex, setSpotlightIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
 
@@ -274,7 +281,7 @@ export default function DashboardPage() {
 
   const filteredOrders = useMemo(() => {
     const list = data?.recentOrders || [];
-    const q = searchQuery.trim().toLowerCase();
+    const q = debouncedSearch.trim().toLowerCase();
     if (!q) return list.slice(0, 6);
     return list
       .filter(
@@ -284,7 +291,7 @@ export default function DashboardPage() {
           o.items?.some((i) => i.productName.toLowerCase().includes(q))
       )
       .slice(0, 6);
-  }, [data?.recentOrders, searchQuery]);
+  }, [data?.recentOrders, debouncedSearch]);
 
   const topProducts = data?.topProducts || [];
   const safeSpotlightIdx = topProducts.length > 0 ? spotlightIndex % topProducts.length : 0;
@@ -475,16 +482,11 @@ export default function DashboardPage() {
                 </div>
               )}
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                    <TrendingUp className="h-2.5 w-2.5" />
-                  </span>
-                  <span>
-                    Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")} per order ({data?.paidOrdersCount ?? 0} orders)
-                  </span>
-                </div>
+                <p className="text-xs font-medium text-emerald-700">
+                  Avg ₹{(data?.avgOrderValue ?? 0).toLocaleString("en-IN")} per order ({data?.paidOrdersCount ?? 0} orders)
+                </p>
                 {bestDay && bestDay.revenue > 0 && (
-                  <p className="text-xs text-neutral-500 pl-5.5">
+                  <p className="text-xs text-neutral-500">
                     Best day:{" "}
                     <span className="font-semibold text-neutral-800">
                       {bestDay.label} (₹{bestDay.revenue.toLocaleString("en-IN")})
@@ -619,7 +621,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#EAECEF] bg-white overflow-hidden">
+          <div className="rounded-2xl border border-[#EAECEF] bg-white overflow-hidden min-h-[388px]">
             {loading ? (
               <div className="p-4 space-y-2.5">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -687,8 +689,8 @@ export default function DashboardPage() {
 
         {/* Right 5 cols: Top Sellers Spotlight Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-5 h-full flex flex-col justify-between space-y-4">
-            <div className="flex items-start justify-between gap-2">
+          <div className="rounded-2xl bg-[#F7F8FA] border border-[#EAECEF] p-5 h-full flex flex-col space-y-4">
+            <div className="flex items-start justify-between gap-2 h-10">
               <div>
                 <h3 className="text-base font-semibold text-neutral-900 flex items-center gap-1.5">
                   Top sellers
@@ -699,7 +701,7 @@ export default function DashboardPage() {
                 </p>
               </div>
               {topProducts.length > 1 && (
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={handlePrevSpotlight}
@@ -721,16 +723,19 @@ export default function DashboardPage() {
             </div>
 
             {loading || chartLoading ? (
-              <Skeleton className="h-44 w-full rounded-xl" />
+              <div className="space-y-4 flex-1">
+                <Skeleton className="h-[116px] w-full rounded-xl" />
+                <Skeleton className="h-[168px] w-full rounded-xl" />
+              </div>
             ) : !featuredProduct ? (
-              <div className="py-12 flex flex-col items-center justify-center text-center space-y-2 text-neutral-500">
+              <div className="flex-1 flex flex-col items-center justify-center text-center space-y-2 text-neutral-500 min-h-[300px]">
                 <UtensilsCrossed className="h-8 w-8 text-neutral-300" />
                 <p className="text-sm font-medium text-neutral-800">No sales recorded yet</p>
               </div>
             ) : (
-              <>
-                {/* Featured Spotlight Tile */}
-                <div className="rounded-xl bg-white border border-[#EAECEF] p-4 shadow-2xs space-y-3">
+              <div className="space-y-4 flex-1">
+                {/* Featured Spotlight Tile (Fixed Height) */}
+                <div className="h-[116px] rounded-xl bg-white border border-[#EAECEF] p-4 shadow-2xs flex flex-col justify-between">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1 rounded-full bg-neutral-900 text-white text-[11px] font-semibold px-2.5 py-0.5">
                       #{safeSpotlightIdx + 1} Best Seller
@@ -749,21 +754,21 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Compact Ranked List */}
-                <div className="space-y-2">
+                {/* Compact Ranked List (Fixed Row & Container Height) */}
+                <div className="space-y-1.5 h-[168px]">
                   {topProducts.slice(0, 4).map((p, idx) => (
                     <button
                       key={p.productId}
                       type="button"
                       onClick={() => setSpotlightIndex(idx)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                      className={`w-full h-9 flex items-center justify-between px-3 rounded-xl text-xs border transition-colors cursor-pointer ${
                         idx === safeSpotlightIdx
-                          ? "bg-white border border-[#EAECEF] font-semibold text-neutral-900 shadow-2xs"
-                          : "text-neutral-600 hover:bg-white/70"
+                          ? "bg-white border-[#EAECEF] font-semibold text-neutral-900 shadow-2xs"
+                          : "border-transparent text-neutral-600 hover:bg-white/70"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="font-mono text-[11px] text-neutral-400 w-4 text-left">
+                        <span className="font-mono text-[11px] text-neutral-400 w-4 text-left shrink-0">
                           #{idx + 1}
                         </span>
                         <span className="truncate">{p.productName}</span>
@@ -777,11 +782,11 @@ export default function DashboardPage() {
                     </button>
                   ))}
                 </div>
-              </>
+              </div>
             )}
 
             {/* Quick Kitchen Footer */}
-            <div className="pt-2 border-t border-[#EAECEF] flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="pt-2.5 border-t border-[#EAECEF] flex items-center justify-between text-[11px] text-neutral-500 h-7">
               <span className="inline-flex items-center gap-1.5">
                 <ChefHat className="h-3.5 w-3.5 text-neutral-600" />
                 {data?.preparingCount ?? 0} cooking · {data?.readyCount ?? 0} ready
