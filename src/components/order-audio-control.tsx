@@ -1,13 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Volume2,
-  VolumeX,
-  Play,
-  Check,
-  Bell,
-} from "lucide-react";
+import React from "react";
+import { Volume2, VolumeX, Check, Bell } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -26,21 +20,7 @@ export function OrderAudioControl() {
     isAudioUnlocked,
     toggleSound,
     setAudioSettings,
-    testChime,
   } = useOrderEvents();
-
-  const [isPlayingTest, setIsPlayingTest] = useState(false);
-
-  const handleTestChime = async () => {
-    setIsPlayingTest(true);
-    try {
-      await testChime();
-    } finally {
-      setTimeout(() => {
-        setIsPlayingTest(false);
-      }, 1500);
-    }
-  };
 
   const volumePercent = Math.round(audioSettings.volume * 100);
 
@@ -72,36 +52,36 @@ export function OrderAudioControl() {
         )}
       </PopoverTrigger>
 
-      <PopoverContent align="end" side="bottom" sideOffset={8} className="w-80 p-4">
-        <PopoverHeader className="pb-2 border-b border-border">
+      <PopoverContent align="end" side="bottom" sideOffset={8} className="w-76 p-4">
+        <PopoverHeader className="pb-2.5 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-                <Bell className="size-4" />
+              <div className="flex size-7 items-center justify-center rounded-md bg-neutral-100 text-neutral-800 border border-neutral-200">
+                <Bell className="size-3.5" />
               </div>
               <div>
-                <PopoverTitle className="font-semibold text-sm">Order Audio Chimes</PopoverTitle>
-                <p className="text-[11px] text-muted-foreground">Alerts when new orders arrive</p>
+                <PopoverTitle className="font-semibold text-sm">Order Sound Alerts</PopoverTitle>
+                <p className="text-[11px] text-muted-foreground">2x chime for new &amp; cancelled orders</p>
               </div>
             </div>
             <Badge
               variant={audioSettings.enabled ? "default" : "secondary"}
               className={`text-[10px] uppercase font-bold tracking-wider px-1.5 py-0 ${
-                audioSettings.enabled ? "bg-emerald-600/90 text-white" : ""
+                audioSettings.enabled ? "bg-emerald-600 text-white" : ""
               }`}
             >
-              {audioSettings.enabled ? "Active" : "Muted"}
+              {audioSettings.enabled ? "On" : "Off"}
             </Badge>
           </div>
         </PopoverHeader>
 
         <div className="flex flex-col gap-3.5 pt-3 text-xs">
-          {/* Main Toggle Switch */}
-          <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 p-2.5">
+          {/* Simple On / Off Toggle */}
+          <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 p-3">
             <div className="space-y-0.5">
-              <div className="font-medium text-foreground">Play Sound on New Orders</div>
+              <div className="font-medium text-foreground">Sound Alerts</div>
               <p className="text-[11px] text-muted-foreground">
-                Plays a chime when new orders arrive
+                Plays distinct chimes for new orders &amp; cancellations
               </p>
             </div>
             <Switch
@@ -111,34 +91,10 @@ export function OrderAudioControl() {
             />
           </div>
 
-          {/* Test Sound Button */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-              <span>Preview Kitchen Alert</span>
-              {!isAudioUnlocked && (
-                <span className="text-amber-700 font-normal">Click to unlock audio</span>
-              )}
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleTestChime}
-              disabled={isPlayingTest}
-              className="w-full justify-center gap-2 h-8 text-xs font-medium cursor-pointer"
-            >
-              {isPlayingTest ? (
-                <Volume2 className="size-3.5 text-emerald-700 animate-pulse" />
-              ) : (
-                <Play className="size-3.5 fill-current" />
-              )}
-              {isPlayingTest ? "Playing chime..." : "Test Chime Sound"}
-            </Button>
-          </div>
-
           {/* Volume Preset Selector */}
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-              <span>Chime Volume</span>
+              <span>Volume</span>
               <span className="font-mono text-foreground">{volumePercent}%</span>
             </div>
             <div className="grid grid-cols-3 gap-1.5">
@@ -165,46 +121,14 @@ export function OrderAudioControl() {
             </div>
           </div>
 
-          {/* Repeat Selector */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-              <span>Alert Pattern</span>
-              <span className="text-[10px] text-muted-foreground">
-                {audioSettings.repeat === 2 ? "Repeated twice" : "Single chime"}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <Button
-                type="button"
-                variant={audioSettings.repeat === 2 ? "default" : "outline"}
-                size="xs"
-                onClick={() => setAudioSettings({ repeat: 2 })}
-                className="h-7 text-[11px] cursor-pointer"
-              >
-                {audioSettings.repeat === 2 && <Check className="size-3 mr-1" />}
-                2x Alert (Kitchen)
-              </Button>
-              <Button
-                type="button"
-                variant={audioSettings.repeat === 1 ? "default" : "outline"}
-                size="xs"
-                onClick={() => setAudioSettings({ repeat: 1 })}
-                className="h-7 text-[11px] cursor-pointer"
-              >
-                {audioSettings.repeat === 1 && <Check className="size-3 mr-1" />}
-                1x Chime
-              </Button>
-            </div>
-          </div>
-
-          {/* Audio Engine Status Footer */}
-          <div className="pt-1 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
+          {/* Status Footer */}
+          <div className="pt-2 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
             <span>Kitchen Alert Sound</span>
             <span>
               {isAudioUnlocked ? (
                 <span className="text-emerald-700 font-medium">Ready</span>
               ) : (
-                <span className="text-amber-700 font-medium">Tap to enable</span>
+                <span className="text-amber-700 font-medium">Tap anywhere to enable</span>
               )}
             </span>
           </div>

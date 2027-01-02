@@ -36,7 +36,7 @@ class OrderSoundManager {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        this.settings = { ...DEFAULT_SETTINGS, ...parsed };
+        this.settings = { ...DEFAULT_SETTINGS, ...parsed, repeat: 2 };
       }
     } catch {
       this.settings = { ...DEFAULT_SETTINGS };
@@ -44,7 +44,7 @@ class OrderSoundManager {
   }
 
   public saveSettings(newSettings: Partial<AudioSettings>) {
-    this.settings = { ...this.settings, ...newSettings };
+    this.settings = { ...this.settings, ...newSettings, repeat: 2 };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.settings));
     } catch {
@@ -184,11 +184,15 @@ class OrderSoundManager {
     osc2.stop(now + duration);
   }
 
-  /**
-   * Synthesize the ascending 3-tone kitchen order chime (F5 -> A5 -> C6).
-   * Spaced harmoniously with an optional repeat pass.
-   */
-  private playSynthesizedChime(current: AudioSettings): boolean {
+  private playSequence(
+    notes: Array<{ freq: number; duration?: number; vol?: number; type?: OscillatorType }>,
+    noteSpacing: number,
+    repeatOffset: number,
+    overrideSettings?: Partial<AudioSettings>,
+  ): boolean {
+    const current = { ...this.settings, ...overrideSettings };
+    if (!current.enabled) return false;
+
     const ctx = this.getContext();
     if (!ctx) return false;
 
@@ -202,21 +206,35 @@ class OrderSoundManager {
     masterGain.connect(ctx.destination);
 
     const now = ctx.currentTime + 0.02;
-
-    // Frequencies: F5 (698.46 Hz), A5 (880.0 Hz), C6 (1046.5 Hz) - bright F-major triad
-    const notes = [698.46, 880.0, 1046.5];
-    const noteSpacing = 0.12; // 120ms between notes
-    const repeats = current.repeat || 2;
+    const repeats = 2; // Always play 2 chimes
 
     for (let r = 0; r < repeats; r++) {
-      const repeatOffset = r * 0.68; // 680ms between repetitions
-
-      notes.forEach((freq, idx) => {
-        const noteTime = now + repeatOffset + idx * noteSpacing;
-        const isLast = idx === notes.length - 1;
-        const duration = isLast ? 0.75 : 0.45;
-        const noteVol = isLast ? 1.0 : 0.8;
-        this.playBellNote(ctx, masterGain, freq, noteTime, duration, noteVol);
+      const offset = r * repeatOffset;
+      notes.forEach((n, idx) => {
+        const noteTime = now + offset + idx * noteSpacing;
+        if (n.type && n.type !== "sine") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const dur = n.duration ?? 0.35;
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.freq, noteTime);
+          gain.gain.setValueAtTime(0.0001, noteTime);
+          gain.gain.linearRampToValueAtTime(0.45 * (n.vol ?? 0.9), noteTime + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + dur);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(noteTime);
+          osc.stop(noteTime + dur);
+        } else {
+          this.playBellNote(
+            ctx,
+            masterGain,
+            n.freq,
+            noteTime,
+            n.duration ?? 0.45,
+            n.vol ?? 0.85,
+          );
+        }
       });
     }
 
@@ -224,18 +242,53 @@ class OrderSoundManager {
   }
 
   /**
-   * Primary method to trigger the new order chime.
-   * Synthesizes an alert chime directly via Web Audio API (no missing MP3 404 requests).
+   * Bright ascending 3-tone chime (F5 -> A5 -> C6) for new incoming orders.
    */
   public async playOrderChime(overrideSettings?: Partial<AudioSettings>): Promise<boolean> {
-    const current = { ...this.settings, ...overrideSettings };
-    if (!current.enabled) return false;
-
-    return this.playSynthesizedChime(current);
+    return this.playSequence(
+      [
+        { freq: 698.46, duration: 0.45, vol: 0.8 },
+        { freq: 880.0, duration: 0.45, vol: 0.8 },
+        { freq: 1046.5, duration: 0.75, vol: 1.0 },
+      ],
+      0.12,
+      0.68,
+      overrideSettings,
+    );
   }
 
   /**
-   * Preview chime for testing audio volume and checking speaker setup.
+   * Gentle descending 2-tone chime (A4 -> E4) when an order is cancelled by a customer.
+   */
+  public async playCustomerCancelChime(overrideSettings?: Partial<AudioSettings>): Promise<boolean> {
+    return this.playSequence(
+      [
+        { freq: 440.0, duration: 0.35, vol: 0.85 },
+        { freq: 329.63, duration: 0.55, vol: 0.95 },
+      ],
+      0.16,
+      0.65,
+      overrideSettings,
+    );
+  }
+
+  /**
+   * Distinct low-mid double-tone alert (D4 -> B3) when an order is cancelled by kitchen/admin.
+   */
+  public async playAdminCancelChime(overrideSettings?: Partial<AudioSettings>): Promise<boolean> {
+    return this.playSequence(
+      [
+        { freq: 293.66, duration: 0.25, vol: 0.8, type: "triangle" },
+        { freq: 246.94, duration: 0.4, vol: 0.9, type: "triangle" },
+      ],
+      0.14,
+      0.58,
+      overrideSettings,
+    );
+  }
+
+  /**
+   * Preview chime when enabling sound.
    */
   public async testChime(): Promise<boolean> {
     await this.unlock();

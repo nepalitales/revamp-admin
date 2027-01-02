@@ -112,9 +112,15 @@ export function OrderEventsProvider({ children }: { children: ReactNode }) {
     (type: string, data: OrderEventData) => {
       setLastEvent({ type, data });
 
-      // 1. Play Web Audio Chime on New Order
+      // 1. Play distinct Web Audio Chimes for new orders & cancellations
       if (type === "order_created") {
         soundManager.playOrderChime();
+      } else if (type === "order_cancelled") {
+        if (data.status === "cancelled_by_customer") {
+          soundManager.playCustomerCancelChime();
+        } else {
+          soundManager.playAdminCancelChime();
+        }
       }
 
       // 2. Global notification toast
@@ -171,11 +177,14 @@ export function OrderEventsProvider({ children }: { children: ReactNode }) {
         setIsConnected(true);
 
         let hasOrderCreatedEvent = false;
+        let hasOrderCancelledEvent = false;
 
         if (lastCheckedServerTime > 0 && Array.isArray(res.events) && res.events.length > 0) {
           for (const ev of res.events) {
             if (ev.type === "order_created") {
               hasOrderCreatedEvent = true;
+            } else if (ev.type === "order_cancelled") {
+              hasOrderCancelledEvent = true;
             }
             handleIncomingEvent(ev.type, {
               orderId: ev.orderId,
@@ -187,7 +196,7 @@ export function OrderEventsProvider({ children }: { children: ReactNode }) {
           }
         }
 
-        // Secondary fallback safeguard: if placed count increased and no order_created event was in the batch
+        // Secondary fallback safeguard: if placed or cancelled count increased without an event in the batch
         if (res.counts) {
           if (
             lastCheckedServerTime > 0 &&
@@ -200,6 +209,14 @@ export function OrderEventsProvider({ children }: { children: ReactNode }) {
               description: `${res.counts.placed} orders currently waiting in kitchen queue.`,
               duration: 7000,
             });
+          }
+          if (
+            lastCheckedServerTime > 0 &&
+            prevCountsRef.current &&
+            res.counts.cancelled > prevCountsRef.current.cancelled &&
+            !hasOrderCancelledEvent
+          ) {
+            soundManager.playCustomerCancelChime();
           }
           prevCountsRef.current = res.counts;
           setCounts(res.counts);
