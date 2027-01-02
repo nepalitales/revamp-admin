@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Volume2, VolumeX, Check, Bell } from "lucide-react";
 import {
   Popover,
@@ -13,6 +13,9 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useOrderEvents } from "@/hooks/use-order-events";
+import { soundManager } from "@/lib/order-audio";
+
+type SoundKind = "new" | "customer_cancel" | "admin_cancel";
 
 export function OrderAudioControl() {
   const {
@@ -22,7 +25,24 @@ export function OrderAudioControl() {
     setAudioSettings,
   } = useOrderEvents();
 
+  const [playingKind, setPlayingKind] = useState<SoundKind | null>(null);
+
   const volumePercent = Math.round(audioSettings.volume * 100);
+
+  const handlePreview = async (kind: SoundKind) => {
+    setPlayingKind(kind);
+    await soundManager.unlock();
+    if (kind === "new") {
+      await soundManager.playOrderChime({ enabled: true });
+    } else if (kind === "customer_cancel") {
+      await soundManager.playCustomerCancelChime({ enabled: true });
+    } else {
+      await soundManager.playAdminCancelChime({ enabled: true });
+    }
+    setTimeout(() => {
+      setPlayingKind((cur) => (cur === kind ? null : cur));
+    }, 1400);
+  };
 
   return (
     <Popover>
@@ -52,7 +72,7 @@ export function OrderAudioControl() {
         )}
       </PopoverTrigger>
 
-      <PopoverContent align="end" side="bottom" sideOffset={8} className="w-76 p-4">
+      <PopoverContent align="end" side="bottom" sideOffset={8} className="w-80 p-4">
         <PopoverHeader className="pb-2.5 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -116,6 +136,41 @@ export function OrderAudioControl() {
                     {isSelected && <Check className="size-3 mr-1" />}
                     {lvl.label}
                   </Button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Quick Sound Previews */}
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] font-medium text-muted-foreground">Preview Sounds</span>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(
+                [
+                  { kind: "new", label: "New Order" },
+                  { kind: "customer_cancel", label: "Cust. Cancel" },
+                  { kind: "admin_cancel", label: "Admin Cancel" },
+                ] as const
+              ).map((item) => {
+                const isPlaying = playingKind === item.kind;
+                return (
+                  <button
+                    key={item.kind}
+                    type="button"
+                    onClick={() => void handlePreview(item.kind)}
+                    className={`h-8 rounded-lg border px-2 flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                      isPlaying
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                        : "border-border bg-white text-neutral-700 hover:bg-neutral-50"
+                    }`}
+                  >
+                    <Volume2
+                      className={`size-3 shrink-0 ${
+                        isPlaying ? "text-emerald-700 animate-pulse" : "text-neutral-500"
+                      }`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </button>
                 );
               })}
             </div>
