@@ -193,9 +193,9 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
 
   if (loading && !data) {
     return (
-      <Card className="border border-neutral-800 bg-neutral-900/60 animate-pulse p-6">
-        <div className="h-6 w-48 bg-neutral-800 rounded mb-4" />
-        <div className="h-10 w-full bg-neutral-800 rounded" />
+      <Card className="border border-border bg-card animate-pulse p-6">
+        <div className="h-6 w-48 bg-muted rounded mb-4" />
+        <div className="h-10 w-full bg-muted rounded" />
       </Card>
     );
   }
@@ -205,9 +205,9 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
 
   return (
     <>
-      <Card className="relative overflow-hidden border-2 border-primary/30 bg-linear-to-br from-neutral-950 via-neutral-900 to-neutral-950 shadow-xl shadow-primary/5">
-        {/* Glow accent */}
-        <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+      <Card className="relative overflow-hidden border border-border bg-card shadow-sm">
+        {/* Subtle top accent */}
+        <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-muted/60 blur-3xl pointer-events-none" />
 
         <CardHeader className="pb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-border/40">
           <div className="space-y-1">
@@ -226,12 +226,12 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               <CardTitle className="text-lg font-bold tracking-tight flex items-center gap-2">
                 Live Ordering Window Controller
                 {isLive ? (
-                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-400 bg-emerald-500/10 font-bold px-2 py-0.5 text-xs">
+                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 bg-emerald-500/10 font-bold px-2 py-0.5 text-xs">
                     <Radio className="h-3 w-3 mr-1 animate-pulse" /> LIVE OPEN
                   </Badge>
                 ) : isCapFull ? (
-                  <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/10 font-bold px-2 py-0.5 text-xs">
-                    <Flame className="h-3 w-3 mr-1 text-amber-400" /> CAPACITY REACHED
+                  <Badge variant="outline" className="border-amber-500/40 text-amber-700 bg-amber-500/10 font-bold px-2 py-0.5 text-xs">
+                    <Flame className="h-3 w-3 mr-1 text-amber-600" /> CAPACITY REACHED
                   </Badge>
                 ) : (
                   <Badge variant="secondary" className="text-xs">
@@ -251,7 +251,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               variant="outline"
               size="sm"
               onClick={() => fetchLiveStatus(false)}
-              className="h-8 gap-1.5 text-xs border-border/50 hover:bg-neutral-800"
+              className="h-8 gap-1.5 text-xs border-border hover:bg-accent"
             >
               <RefreshCw className="h-3 w-3" /> Refresh
             </Button>
@@ -271,7 +271,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
           {/* Main Grid: Status, Intake Meter & Countdown */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* 1. Active Window Span & Countdown */}
-            <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-neutral-800/80 flex flex-col justify-between">
+            <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground pb-1">
                 <span className="font-medium flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-primary" /> Active Intake Window
@@ -290,19 +290,19 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
                 )}
               </div>
 
-              <div className="pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
+              <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Time Remaining:</span>
-                <span className={`font-mono font-bold ${remainingSeconds < 300 && isLive ? "text-rose-400 animate-pulse" : "text-emerald-400"}`}>
+                <span className={`font-mono font-bold ${remainingSeconds < 300 && isLive ? "text-rose-600 animate-pulse" : "text-emerald-600"}`}>
                   {isLive ? formatCountdown(remainingSeconds) : "0m 00s"}
                 </span>
               </div>
             </div>
 
             {/* 2. Cap & Order Intake Meter */}
-            <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-neutral-800/80 flex flex-col justify-between">
+            <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground pb-1">
                 <span className="font-medium flex items-center gap-1.5">
-                  <Flame className="h-3.5 w-3.5 text-amber-400" /> Intake Capacity Meter
+                  <Flame className="h-3.5 w-3.5 text-amber-600" /> Intake Capacity Meter
                 </span>
                 <span className="font-mono text-xs font-semibold text-foreground">
                   {currentOrders} / {maxCap} ({capPercent}%)
@@ -320,7 +320,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
                       ? "bg-amber-500"
                       : "bg-emerald-500"
                   }
-                  className="h-2.5 bg-neutral-800"
+                  className="h-2.5 bg-muted"
                 />
                 <div className="flex justify-between text-[11px] text-muted-foreground">
                   <span>{data?.remainingCapacity ?? 0} slots remaining</span>
@@ -328,21 +328,21 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
                 </div>
               </div>
 
-              <div className="pt-1.5 border-t border-neutral-800/60 flex items-center justify-between text-xs">
+              <div className="pt-1.5 border-t border-border flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Status:</span>
-                <span className={`font-semibold text-xs ${isCapFull ? "text-amber-400" : "text-emerald-400"}`}>
+                <span className={`font-semibold text-xs ${isCapFull ? "text-amber-600" : "text-emerald-600"}`}>
                   {isCapFull ? "Cap Exhausted" : "Active Intake Room"}
                 </span>
               </div>
             </div>
 
             {/* 3. Auto-Linked Dispatch Slots Preview */}
-            <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-neutral-800/80 flex flex-col justify-between">
+            <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex flex-col justify-between">
               <div className="flex items-center justify-between text-xs text-muted-foreground pb-1">
                 <span className="font-medium flex items-center gap-1.5">
-                  <Truck className="h-3.5 w-3.5 text-blue-400" /> Linked Dispatch Slots
+                  <Truck className="h-3.5 w-3.5 text-blue-600" /> Linked Dispatch Slots
                 </span>
-                <Badge variant="outline" className="text-[10px] border-blue-500/30 text-blue-400 bg-blue-500/10">
+                <Badge variant="outline" className="text-[10px] border-blue-500/30 text-blue-700 bg-blue-500/10">
                   Pre-order Model
                 </Badge>
               </div>
@@ -359,8 +359,8 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-neutral-800/60 flex items-center justify-between text-[11px] text-muted-foreground">
-                <span className="flex items-center gap-1 text-emerald-400 font-medium">
+              <div className="pt-2 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+                <span className="flex items-center gap-1 text-emerald-600 font-medium">
                   <CheckCircle2 className="h-3 w-3" /> Auto-sync enabled
                 </span>
                 <span>Proportional Tiling</span>
@@ -375,7 +375,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 text-xs border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-primary/50"
+                className="h-7 text-xs border-border bg-background hover:bg-accent hover:border-primary/40"
                 onClick={() => handleOpenExtendDialog(15, 10)}
               >
                 +15m & +10 Cap
@@ -383,7 +383,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 text-xs border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-primary/50"
+                className="h-7 text-xs border-border bg-background hover:bg-accent hover:border-primary/40"
                 onClick={() => handleOpenExtendDialog(30, 25)}
               >
                 +30m & +25 Cap
@@ -391,7 +391,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 text-xs border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-primary/50"
+                className="h-7 text-xs border-border bg-background hover:bg-accent hover:border-primary/40"
                 onClick={() => handleOpenExtendDialog(60, 50)}
               >
                 +1h & +50 Cap
@@ -410,7 +410,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
       {/* EXTEND LIVE WINDOW MODAL (SHADCN DIALOG)                    */}
       {/* ────────────────────────────────────────────────────────── */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-125 border-neutral-800 bg-neutral-950 text-foreground">
+        <DialogContent className="sm:max-w-125 border-border bg-card text-foreground">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
               <Zap className="h-5 w-5 text-primary fill-current" />
@@ -501,11 +501,11 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
             </div>
 
             {/* Auto-Extend Delivery Slots Toggle */}
-            <div className="p-3 rounded-lg border border-neutral-800 bg-neutral-900/50 space-y-2">
+            <div className="p-3 rounded-lg border border-border bg-muted/50 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
                   <Label className="text-xs font-semibold flex items-center gap-1.5">
-                    <Truck className="h-3.5 w-3.5 text-blue-400" /> Auto-Extend Dispatch Slots
+                    <Truck className="h-3.5 w-3.5 text-blue-600" /> Auto-Extend Dispatch Slots
                   </Label>
                   <p className="text-[11px] text-muted-foreground">
                     Automatically tiles extra delivery slots or scales capacity proportionally.

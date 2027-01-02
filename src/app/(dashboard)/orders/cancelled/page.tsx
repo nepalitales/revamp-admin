@@ -339,7 +339,7 @@ export default function CancelledOrdersPage() {
 
                         <TableCell>
                           {isCustomer ? (
-                            <Badge variant="outline" className="border-zinc-500 text-zinc-300 text-[11px]">
+                            <Badge variant="outline" className="border-zinc-300 text-zinc-700 bg-zinc-50 text-[11px]">
                               Customer (Before 8am)
                             </Badge>
                           ) : (

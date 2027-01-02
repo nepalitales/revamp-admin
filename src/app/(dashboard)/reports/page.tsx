@@ -876,7 +876,7 @@ export default function ReportsPage() {
                               #1
                             </span>
                           ) : idx === 1 ? (
-                            <span className="flex items-center gap-1 text-zinc-300 font-bold">
+                            <span className="flex items-center gap-1 text-zinc-600 font-bold">
                               #2
                             </span>
                           ) : idx === 2 ? (

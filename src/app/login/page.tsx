@@ -61,12 +61,9 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-svh items-center justify-center bg-background p-4">
       <div className="w-full max-w-sm">
-        <Card className="border-border/50 shadow-2xl">
-          <CardHeader className="text-center space-y-2">
-            <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground text-2xl font-bold">
-              NT
-            </div>
-            <CardTitle className="text-2xl font-bold">Nepali Tales</CardTitle>
+        <Card className="border-border shadow-lg">
+          <CardHeader className="text-center space-y-1.5">
+            <CardTitle className="text-2xl font-bold tracking-tight">Nepali Tales</CardTitle>
             <CardDescription>Sign in to the admin panel</CardDescription>
           </CardHeader>
           <CardContent>
