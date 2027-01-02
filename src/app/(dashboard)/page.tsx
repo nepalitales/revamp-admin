@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -330,35 +329,34 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-xs font-medium text-neutral-700">
+          <div className="h-9 inline-flex items-center gap-2 rounded-xl border border-[#EAECEF] bg-[#F7F8FA] px-3.5 text-xs font-medium text-neutral-800">
             <Calendar className="h-3.5 w-3.5 text-neutral-500" />
             <span>{istShortDate}</span>
           </div>
 
           {data?.isTodayWeeklyOff ? (
-            <Badge
-              variant="outline"
-              className="rounded-full border-amber-300 text-amber-800 bg-amber-50 text-xs py-1.5 px-3 gap-1.5 font-medium"
-            >
+            <div className="h-9 inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 text-xs font-semibold text-amber-800">
               <CalendarOff className="h-3.5 w-3.5 text-amber-700" />
-              Weekly off
-            </Badge>
+              <span>Weekly Off</span>
+            </div>
           ) : (
-            <Badge
-              variant="outline"
-              className="rounded-full border-emerald-300 text-emerald-800 bg-emerald-50 text-xs py-1.5 px-3 gap-1.5 font-medium"
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  isConnected ? "bg-emerald-600" : "bg-amber-500"
-                }`}
-              />
-              {isConnected ? "Kitchen Live" : "Syncing"}
-            </Badge>
+            <div className="h-9 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 text-xs font-semibold text-emerald-800">
+              <span className="relative flex h-2 w-2">
+                {isConnected && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                )}
+                <span
+                  className={`relative inline-flex h-2 w-2 rounded-full ${
+                    isConnected ? "bg-emerald-600" : "bg-amber-500"
+                  }`}
+                />
+              </span>
+              <span>{isConnected ? "Kitchen Live" : "Syncing..."}</span>
+            </div>
           )}
 
           <Link href="/orders">
-            <Button size="sm" className="rounded-full h-8 px-4 text-xs font-medium gap-1.5">
+            <Button size="sm" className="h-9 rounded-xl px-4 text-xs font-semibold gap-2">
               <ShoppingBag className="h-3.5 w-3.5" />
               Orders board
             </Button>
