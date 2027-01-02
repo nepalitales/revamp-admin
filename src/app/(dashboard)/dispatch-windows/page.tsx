@@ -149,7 +149,7 @@ export default function DispatchWindowsPage() {
       totalWeeklyCapacity,
       totalActiveSlots,
       enabledDaysCount,
-      commonSpan: commonSpan || "—",
+      commonSpan: commonSpan || "-",
       avgSlots,
     };
   }, [windows, weeklyOff]);

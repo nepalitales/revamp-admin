@@ -125,7 +125,7 @@ export function CourierDispatchModal({
       : "";
 
     return (
-      `*Nepali Tales — Your Order is Out for Delivery!*\n\n` +
+      `*Nepali Tales - Your Order is Out for Delivery!*\n\n` +
       `Namaste *${order.customer.name}*!\n` +
       `Your artisanal momo order *#${order.orderNumber}* is freshly packed and on its way via Borzo/Porter courier.\n` +
       track +
@@ -212,7 +212,7 @@ export function CourierDispatchModal({
               </div>
               <div>
                 <DialogTitle className="text-lg font-bold">
-                  Courier Dispatch Assistant — #{order.orderNumber}
+                  Courier Dispatch Assistant - #{order.orderNumber}
                 </DialogTitle>
                 <DialogDescription className="text-xs">
                   Copy pre-formatted order details to Borzo or Porter, then notify the customer.

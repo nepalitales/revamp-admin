@@ -522,7 +522,7 @@ export default function ProductsPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground font-medium">
-                        {product.quantity || "—"}
+                        {product.quantity || "-"}
                       </TableCell>
                       <TableCell className="font-mono">₹{product.price}</TableCell>
                       <TableCell>

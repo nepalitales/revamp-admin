@@ -398,7 +398,7 @@ export default function DashboardPage() {
             {istDateFormatted}
           </h2>
           <p className="text-sm text-muted-foreground">
-            Kitchen command center — live operations and administration
+            Kitchen command center: live operations and administration
           </p>
         </div>
 

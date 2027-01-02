@@ -168,7 +168,7 @@ function exportOrdersToCsv(orders: Order[], dateDisplay: string) {
           o.deliveryAddress?.pincode,
         ]
           .filter(Boolean)
-          .join(", ") || "—";
+          .join(", ") || "-";
 
     return [
       escapeCsv(o.orderNumber),
@@ -194,7 +194,7 @@ function exportOrdersToCsv(orders: Order[], dateDisplay: string) {
           ? o.cutleryRequired
             ? "Required"
             : "Not Required"
-          : "—",
+          : "-",
       ),
       escapeCsv(o.notes || ""),
     ].join(",");
@@ -409,7 +409,7 @@ export function OrdersView({
   };
 
   /**
-   * Print Orders Summary Sheet — A4-optimised summary for the selected day.
+   * Print Orders Summary Sheet - A4-optimised summary for the selected day.
    */
   const handlePrintAllOrders = () => {
     if (orders.length === 0) {
@@ -475,7 +475,7 @@ export function OrdersView({
               o.deliveryAddress?.pincode,
             ]
               .filter(Boolean)
-              .join(", ") || "—";
+              .join(", ") || "-";
 
         const itemsList = o.items
           .map((item) => {
@@ -514,7 +514,7 @@ export function OrdersView({
             </td>
             <td style="padding:7px 5px;border-bottom:1px solid #e5e7eb;vertical-align:top;max-width:180px;">
               <div style="font-weight:700;font-size:11px;">${escapeHtml(o.customer.name)}</div>
-              <div style="font-size:10px;color:#111827;font-weight:600;margin-top:1px;">Ph: ${escapeHtml(o.customer.phone || "—")}</div>
+              <div style="font-size:10px;color:#111827;font-weight:600;margin-top:1px;">Ph: ${escapeHtml(o.customer.phone || "-")}</div>
               ${o.customer.email ? `<div style="font-size:9px;color:#6b7280;">Email: ${escapeHtml(o.customer.email)}</div>` : ""}
               <div style="font-size:10px;color:#4b5563;margin-top:2px;line-height:1.2;">
                 <strong>${isPickup ? "Pickup:" : "Delivery:"}</strong> ${escapeHtml(formattedAddress)}
@@ -569,7 +569,7 @@ export function OrdersView({
       })
       .join("");
 
-    const printTitle = `Nepali Tales — Orders Summary (${formattedDayFull})`;
+    const printTitle = `Nepali Tales - Orders Summary (${formattedDayFull})`;
 
     const printHtml = `
       <!DOCTYPE html>
@@ -680,7 +680,7 @@ export function OrdersView({
           </table>
 
           <div class="footer">
-            <span>Nepali Tales — Authentic Nepali Momo &amp; Artisanal Chilli Oil</span>
+            <span>Nepali Tales - Authentic Nepali Momo &amp; Artisanal Chilli Oil</span>
             <span>Kitchen Contact: +91 76780 97659</span>
           </div>
         </body>

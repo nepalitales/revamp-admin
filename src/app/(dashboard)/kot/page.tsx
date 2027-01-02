@@ -742,7 +742,7 @@ export default function KotPosPage() {
         <Card className="border-border/60">
           <CardHeader className="py-2.5 px-4 border-b">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Today&apos;s POS Orders — Click Print KOT to Reprint
+              Today&apos;s POS Orders - Click Print KOT to Reprint
             </CardTitle>
           </CardHeader>
           <CardContent className="p-3">

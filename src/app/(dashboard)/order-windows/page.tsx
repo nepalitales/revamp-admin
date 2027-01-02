@@ -745,7 +745,7 @@ export default function OrderWindowsPage() {
                 </Badge>
               </div>
               <p className="text-muted-foreground text-[11px] leading-relaxed">
-                On Weekly Off days, the kitchen does not cook or deliver food. However, online ordering can remain open—customers can place advance pre-orders for delivery on the next open operating day.
+                On Weekly Off days, the kitchen does not cook or deliver food. However, online ordering can remain open; customers can place advance pre-orders for delivery on the next open operating day.
               </p>
               {weeklyOffModalDay?.windows && weeklyOffModalDay.windows.length > 0 && (
                 <div className="pt-2 border-t border-border/50 text-[11px] text-muted-foreground">

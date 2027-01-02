@@ -220,7 +220,7 @@ export default function ReportsPage() {
   // Peak statistics from timeline (hours for daily, days for monthly)
   const peakStats = useMemo(() => {
     if (!timeline || timeline.length === 0) {
-      return { peakRevenue: 0, peakRevenueLabel: "—", peakOrders: 0, peakOrdersLabel: "—" };
+      return { peakRevenue: 0, peakRevenueLabel: "-", peakOrders: 0, peakOrdersLabel: "-" };
     }
     let maxRev = 0;
     let maxRevItem: ReportTimelinePoint | null = null;
@@ -240,9 +240,9 @@ export default function ReportsPage() {
 
     return {
       peakRevenue: maxRev,
-      peakRevenueLabel: maxRevItem ? `${maxRevItem.label} (₹${maxRev.toLocaleString("en-IN")})` : "—",
+      peakRevenueLabel: maxRevItem ? `${maxRevItem.label} (₹${maxRev.toLocaleString("en-IN")})` : "-",
       peakOrders: maxOrd,
-      peakOrdersLabel: maxOrdItem ? `${maxOrdItem.label} (${maxOrd} orders)` : "—",
+      peakOrdersLabel: maxOrdItem ? `${maxOrdItem.label} (${maxOrd} orders)` : "-",
     };
   }, [timeline]);
 

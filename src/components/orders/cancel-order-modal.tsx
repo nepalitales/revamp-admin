@@ -165,13 +165,13 @@ export function CancelOrderModal({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="full">
-                  Full Refund (₹{order.totalAmount}) — Automated via Razorpay
+                  Full Refund (₹{order.totalAmount}) - Automated via Razorpay
                 </SelectItem>
                 <SelectItem value="partial">
-                  Partial Refund — Specify custom amount
+                  Partial Refund - Specify custom amount
                 </SelectItem>
                 <SelectItem value="decline">
-                  Decline Refund — No refund issued (Reason note required)
+                  Decline Refund - No refund issued (Reason note required)
                 </SelectItem>
               </SelectContent>
             </Select>

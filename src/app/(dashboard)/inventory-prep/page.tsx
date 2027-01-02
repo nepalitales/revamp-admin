@@ -101,7 +101,7 @@ function formatSlotTimeShort(rawLabel: string): string {
   const candidate = parenMatch ? parenMatch[1] : rawLabel.split("(")[0].trim();
 
   const match = candidate.match(
-    /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*[-–—to ]+\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i
+    /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*[-–to ]+\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i
   );
   if (match) {
     const [, startH, startM, startP, endH, endM, endP] = match;
@@ -916,7 +916,7 @@ export default function InventoryPrepPage() {
                         {productionMetrics.categories.addons.total} units
                       </TableCell>
                       <TableCell className="text-center font-mono text-muted-foreground text-xs">
-                        —
+                        -
                       </TableCell>
                       <TableCell className="text-center font-mono font-bold text-cyan-600 dark:text-cyan-400 text-xs">
                         {productionMetrics.categories.addons.total} units
