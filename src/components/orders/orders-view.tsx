@@ -725,22 +725,22 @@ export function OrdersView({
       title: "New Confirmed Orders",
       value: counts.placed,
       desc: "Awaiting preparation",
-      color: "text-blue-500",
-      bg: "bg-blue-500/10 border-blue-500/20",
+      color: "text-blue-700",
+      bg: "bg-blue-50 border-blue-300",
     },
     {
       title: "Cooking / In Kitchen",
       value: counts.preparing,
       desc: "Currently preparing",
-      color: "text-amber-500",
-      bg: "bg-amber-500/10 border-amber-500/20",
+      color: "text-amber-700",
+      bg: "bg-amber-50 border-amber-300",
     },
     {
       title: "Ready for Dispatch / Pickup",
       value: counts.ready,
       desc: "Packed & email notified",
-      color: "text-emerald-500",
-      bg: "bg-emerald-500/10 border-emerald-500/20",
+      color: "text-emerald-700",
+      bg: "bg-emerald-50 border-emerald-300",
     },
   ];
 
@@ -752,7 +752,7 @@ export function OrdersView({
           <div className="flex items-center gap-2">
             <h2 className="text-2xl font-bold tracking-tight text-foreground">{title}</h2>
             {isToday ? (
-              <Badge variant="outline" className="border-emerald-500/30 text-emerald-500 text-xs gap-2 font-medium">
+              <Badge variant="outline" className="border-emerald-300 text-emerald-700 text-xs gap-2 font-medium">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 Live sync
               </Badge>
@@ -792,7 +792,7 @@ export function OrdersView({
             className="text-xs gap-2 h-8 border-border bg-card hover:bg-muted cursor-pointer"
             title={`Download CSV Excel sheet for ${formattedDateDisplay}`}
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-500" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-700" />
             <span>Export CSV</span>
           </Button>
 
@@ -943,7 +943,7 @@ export function OrdersView({
             </TabsTrigger>
             <TabsTrigger
               value="cancelled"
-              className="text-xs text-rose-400 hover:text-rose-300 data-[state=active]:bg-rose-500/15 data-[state=active]:text-rose-400"
+              className="text-xs text-rose-700 hover:text-rose-700 data-[state=active]:bg-rose-50 data-[state=active]:text-rose-700"
             >
               Cancelled
               <span className="ml-1 opacity-70">({counts.cancelled})</span>
@@ -1005,7 +1005,7 @@ export function OrdersView({
       </div>
 
       {/* ─── Orders Table ─────────────────────────────────────────────── */}
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
@@ -1037,7 +1037,7 @@ export function OrdersView({
                       <div className="flex flex-col items-center justify-center space-y-1 py-4">
                         {statusTab === "cancelled" ? (
                           <>
-                            <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center mb-1 text-emerald-500">
+                            <div className="h-10 w-10 rounded-full bg-emerald-50 flex items-center justify-center mb-1 text-emerald-700">
                               <CheckCircle2 className="h-6 w-6" />
                             </div>
                             <p className="text-sm font-semibold text-foreground">
@@ -1126,17 +1126,17 @@ export function OrdersView({
                               </Badge>
                             ) : order.customerOrderCount !== undefined && (
                               order.customerOrderCount >= 5 ? (
-                                <Badge className="bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20 text-[10px] py-0 px-1.5 gap-1 font-mono tabular-nums">
-                                  <Star className="h-2.5 w-2.5 fill-current text-amber-500" />
+                                <Badge className="bg-amber-50 text-amber-700 border-amber-300 text-[10px] py-0 px-1.5 gap-1 font-mono tabular-nums">
+                                  <Star className="h-2.5 w-2.5 fill-current text-amber-700" />
                                   VIP ({order.customerOrderCount}x)
                                 </Badge>
                               ) : order.customerOrderCount >= 3 ? (
-                                <Badge className="bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/20 text-[10px] py-0 px-1.5 font-mono tabular-nums">
+                                <Badge className="bg-indigo-50 text-indigo-700 border-indigo-300 text-[10px] py-0 px-1.5 font-mono tabular-nums">
                                   Regular ({order.customerOrderCount}x)
                                 </Badge>
                               ) : order.customerOrderCount > 1 ? (
-                                <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-[10px] py-0 px-1.5 gap-1 font-mono tabular-nums">
-                                  <CheckCircle2 className="h-2.5 w-2.5 text-emerald-500" />
+                                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 text-[10px] py-0 px-1.5 gap-1 font-mono tabular-nums">
+                                  <CheckCircle2 className="h-2.5 w-2.5 text-emerald-700" />
                                   Repeat ({order.customerOrderCount}x)
                                 </Badge>
                               ) : (
@@ -1151,7 +1151,7 @@ export function OrdersView({
                           </div>
                           <div className="text-[10px] text-muted-foreground mt-1 line-clamp-1 max-w-56" title={order.deliveryAddress?.borzoFormat?.address}>
                             {isPickup ? (
-                              <span className="text-emerald-500 font-semibold">Store Pickup (Metropolis Rivera Shop 10)</span>
+                              <span className="text-emerald-700 font-semibold">Store Pickup (Metropolis Rivera Shop 10)</span>
                             ) : (
                               order.deliveryAddress?.borzoFormat?.address || "Delivery"
                             )}
@@ -1188,7 +1188,7 @@ export function OrdersView({
                               </button>
                             )}
 
-                            <div className="pt-1 border-t border-border/50 flex items-center justify-between text-xs">
+                            <div className="pt-1 border-t border-border flex items-center justify-between text-xs">
                               <span className="text-muted-foreground text-[11px]">Total:</span>
                               <span className="font-mono font-bold text-foreground">₹{order.totalAmount}</span>
                             </div>
@@ -1206,8 +1206,8 @@ export function OrdersView({
                             variant="secondary"
                             className={`text-[10px] font-semibold ${
                               isPickup
-                                ? "bg-amber-500/10 text-amber-500 border border-amber-500/30"
-                                : "bg-blue-500/10 text-blue-400 border border-blue-500/30"
+                                ? "bg-amber-50 text-amber-700 border border-amber-300"
+                                : "bg-blue-50 text-blue-700 border border-blue-300"
                             }`}
                           >
                             {isPickup ? "Pickup" : "Delivery"}
@@ -1220,7 +1220,7 @@ export function OrdersView({
                           {typeof order.cutleryRequired === "boolean" && (
                             <div
                               className={`text-[10px] font-semibold mt-1 ${
-                                order.cutleryRequired ? "text-amber-500" : "text-muted-foreground"
+                                order.cutleryRequired ? "text-amber-700" : "text-muted-foreground"
                               }`}
                             >
                               {order.cutleryRequired ? "Cutlery: Yes" : "No Cutlery"}
@@ -1237,7 +1237,7 @@ export function OrdersView({
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2.5 text-xs font-bold gap-1 text-amber-500 border-amber-500/40 hover:bg-amber-500/10 cursor-pointer shadow-2xs"
+                                className="h-7 px-2.5 text-xs font-bold gap-1 text-amber-700 border-amber-300 hover:bg-amber-50 cursor-pointer shadow-2xs"
                                 onClick={() => handleStatusChange(order.id, "preparing")}
                                 disabled={actionLoadingId === order.id}
                                 title="Mark Cooking / Preparing (1-click)"
@@ -1256,7 +1256,7 @@ export function OrdersView({
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2.5 text-xs font-bold gap-1 text-blue-400 border-blue-500/40 hover:bg-blue-500/10 cursor-pointer shadow-2xs"
+                                className="h-7 px-2.5 text-xs font-bold gap-1 text-blue-700 border-blue-300 hover:bg-blue-50 cursor-pointer shadow-2xs"
                                 onClick={() => handleStatusChange(order.id, "ready")}
                                 disabled={actionLoadingId === order.id}
                                 title={isPickup ? "Mark Ready for Pickup (1-click)" : "Mark Ready (1-click)"}
@@ -1275,7 +1275,7 @@ export function OrdersView({
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2.5 text-xs font-bold gap-1 text-indigo-400 border-indigo-500/40 hover:bg-indigo-500/10 cursor-pointer shadow-2xs"
+                                className="h-7 px-2.5 text-xs font-bold gap-1 text-indigo-700 border-indigo-300 hover:bg-indigo-50 cursor-pointer shadow-2xs"
                                 onClick={() => handleStatusChange(order.id, "out_for_delivery")}
                                 disabled={actionLoadingId === order.id}
                                 title="Mark Out for Delivery (1-click)"
@@ -1296,7 +1296,7 @@ export function OrdersView({
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2.5 text-xs font-bold gap-1 text-emerald-500 border-emerald-500/40 hover:bg-emerald-500/10 cursor-pointer shadow-2xs"
+                                className="h-7 px-2.5 text-xs font-bold gap-1 text-emerald-700 border-emerald-300 hover:bg-emerald-50 cursor-pointer shadow-2xs"
                                 onClick={() => handleStatusChange(order.id, "delivered")}
                                 disabled={actionLoadingId === order.id}
                                 title="Mark Delivered (1-click)"
@@ -1344,7 +1344,7 @@ export function OrdersView({
                                 {order.status === "ready" && !isPickup && (
                                   <DropdownMenuItem
                                     onClick={() => setCourierModalOrder(order)}
-                                    className="text-sky-400 font-medium"
+                                    className="text-sky-700 font-medium"
                                   >
                                     <Truck className="mr-2 h-3.5 w-3.5" />
                                     Dispatch with Borzo

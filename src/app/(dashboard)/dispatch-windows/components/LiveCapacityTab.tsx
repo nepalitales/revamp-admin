@@ -63,9 +63,9 @@ export function LiveCapacityTab({ data, loading, onRefresh }: LiveCapacityTabPro
                     key={slot.slotId}
                     className={`rounded-xl border p-4 transition-all ${
                       isFull
-                        ? "border-rose-500/40 bg-rose-500/5 shadow-xs"
+                        ? "border-rose-300 bg-rose-50 shadow-xs"
                         : isFillingFast
-                        ? "border-amber-500/40 bg-amber-500/5 shadow-xs"
+                        ? "border-amber-300 bg-amber-50 shadow-xs"
                         : "border-border/70 bg-card/60 hover:bg-card"
                     }`}
                   >
@@ -78,14 +78,14 @@ export function LiveCapacityTab({ data, loading, onRefresh }: LiveCapacityTabPro
                       ) : isFillingFast ? (
                         <Badge
                           variant="outline"
-                          className="text-[10px] border-amber-500 text-amber-500 py-0.5 font-bold bg-amber-500/10"
+                          className="text-[10px] border-amber-500 text-amber-700 py-0.5 font-bold bg-amber-50"
                         >
                           Filling Fast
                         </Badge>
                       ) : (
                         <Badge
                           variant="outline"
-                          className="text-[10px] border-emerald-500 text-emerald-400 py-0.5 font-bold bg-emerald-500/10"
+                          className="text-[10px] border-emerald-500 text-emerald-700 py-0.5 font-bold bg-emerald-50"
                         >
                           Available
                         </Badge>
@@ -115,18 +115,18 @@ export function LiveCapacityTab({ data, loading, onRefresh }: LiveCapacityTabPro
                     </div>
 
                     {/* Breakdown pills */}
-                    <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-border/50 text-center">
+                    <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-border text-center">
                       <div className="bg-muted/40 rounded-lg p-2">
                         <p className="text-[10px] text-muted-foreground uppercase font-medium">Confirmed</p>
                         <p className="text-sm font-bold text-foreground">{slot.confirmedCount}</p>
                       </div>
                       <div className="bg-muted/40 rounded-lg p-2">
                         <p className="text-[10px] text-muted-foreground uppercase font-medium">In Checkout</p>
-                        <p className="text-sm font-bold text-amber-400">{slot.heldCount}</p>
+                        <p className="text-sm font-bold text-amber-700">{slot.heldCount}</p>
                       </div>
                       <div className="bg-muted/40 rounded-lg p-2">
                         <p className="text-[10px] text-muted-foreground uppercase font-medium">Remaining</p>
-                        <p className="text-sm font-bold text-emerald-400">{slot.availableCapacity}</p>
+                        <p className="text-sm font-bold text-emerald-700">{slot.availableCapacity}</p>
                       </div>
                     </div>
                   </div>

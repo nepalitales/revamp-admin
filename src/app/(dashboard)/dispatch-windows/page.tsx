@@ -333,7 +333,7 @@ export default function DispatchWindowsPage() {
         <div className="space-y-6">
           {/* Executive KPI Operational Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl border border-border/60 bg-card space-y-2">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-2">
               <span className="text-xs text-muted-foreground">
                 Operating days
               </span>
@@ -342,7 +342,7 @@ export default function DispatchWindowsPage() {
                   {operationalStats.enabledDaysCount} / 7
                 </span>
                 {weeklyOff.length > 0 && (
-                  <span className="text-[11px] text-rose-400 font-medium">
+                  <span className="text-[11px] text-rose-700 font-medium">
                     ({weeklyOff.length} off)
                   </span>
                 )}
@@ -354,7 +354,7 @@ export default function DispatchWindowsPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-border/60 bg-card space-y-2">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-2">
               <span className="text-xs text-muted-foreground">
                 Weekly kitchen capacity
               </span>
@@ -369,7 +369,7 @@ export default function DispatchWindowsPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-border/60 bg-card space-y-2">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-2">
               <span className="text-xs text-muted-foreground">
                 Standard dispatch window
               </span>
@@ -383,7 +383,7 @@ export default function DispatchWindowsPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-border/60 bg-card space-y-2">
+            <div className="p-4 rounded-xl border border-border bg-card space-y-2">
               <span className="text-xs text-muted-foreground">
                 Average slot density
               </span>

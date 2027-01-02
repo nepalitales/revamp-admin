@@ -123,11 +123,11 @@ export function SlotConfigDialog({
                   {dayName} Dispatch Schedule
                 </DialogTitle>
                 {isWeeklyOff ? (
-                  <Badge variant="outline" className="border-rose-500/30 text-rose-400 bg-rose-500/10 text-xs">
+                  <Badge variant="outline" className="border-rose-300 text-rose-700 bg-rose-50 text-xs">
                     Weekly Off
                   </Badge>
                 ) : enabled ? (
-                  <Badge variant="outline" className="border-emerald-500/30 text-emerald-400 bg-emerald-500/10 text-xs">
+                  <Badge variant="outline" className="border-emerald-300 text-emerald-700 bg-emerald-50 text-xs">
                     Open
                   </Badge>
                 ) : (
@@ -143,7 +143,7 @@ export function SlotConfigDialog({
 
             {/* Quick summary metrics */}
             {enabled && (
-              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto text-xs bg-muted/40 px-3 py-1.5 rounded-lg border border-border/60">
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto text-xs bg-muted/40 px-3 py-1.5 rounded-lg border border-border">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">{stats.activeSlotCount}</strong> slots
                 </span>
@@ -155,12 +155,12 @@ export function SlotConfigDialog({
                   <>
                     <span className="text-muted-foreground">•</span>
                     {stats.totalCapacity === orderWindowCap ? (
-                      <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                      <span className="text-emerald-700 font-semibold flex items-center gap-1">
                         <Check className="h-3.5 w-3.5" /> Matches Order Cap ({orderWindowCap})
                       </span>
                     ) : (
                       <div className="flex items-center gap-1.5">
-                        <span className="text-amber-400 font-medium">
+                        <span className="text-amber-700 font-medium">
                           Intake Cap: {orderWindowCap} (
                           {orderWindowCap - stats.totalCapacity > 0
                             ? `${orderWindowCap - stats.totalCapacity} unallocated`
@@ -202,7 +202,7 @@ export function SlotConfigDialog({
                   className={`px-3 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 ${
                     isSelected
                       ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                      : "bg-muted/30 hover:bg-muted/60 text-muted-foreground hover:text-foreground border border-border/40"
+                      : "bg-muted/30 hover:bg-muted/60 text-muted-foreground hover:text-foreground border border-border"
                   }`}
                 >
                   <span>{DAY_SHORT[d]}</span>
@@ -236,9 +236,9 @@ export function SlotConfigDialog({
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {/* Weekly Off Banner */}
             {isWeeklyOff && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <CalendarOff className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                  <CalendarOff className="h-4 w-4 text-rose-700 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <p className="font-semibold text-foreground text-xs">
                       Weekly Off is currently active for {dayName}
@@ -256,7 +256,7 @@ export function SlotConfigDialog({
                     variant="outline"
                     onClick={handleReopen}
                     disabled={reopening}
-                    className="h-7 text-xs border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
+                    className="h-7 text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50"
                   >
                     {reopening ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />
@@ -347,7 +347,7 @@ export function SlotConfigDialog({
           <div className="p-4 border-t border-border bg-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="text-[11px] text-muted-foreground">
               {validationError ? (
-                <span className="text-rose-400 font-medium flex items-center gap-1">
+                <span className="text-rose-700 font-medium flex items-center gap-1">
                   <AlertCircle className="h-3.5 w-3.5" />
                   {validationError}
                 </span>

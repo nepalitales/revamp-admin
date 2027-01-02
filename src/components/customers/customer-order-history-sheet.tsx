@@ -110,7 +110,7 @@ export function CustomerOrderHistorySheet({
         side="right"
         className="w-full sm:max-w-xl p-0 flex flex-col gap-0 overflow-hidden"
       >
-        <SheetHeader className="p-5 pr-12 border-b border-border/60 bg-muted/20">
+        <SheetHeader className="p-5 pr-12 border-b border-border bg-muted/20">
           <SheetTitle className="text-base font-bold flex items-center gap-2">
             <ShoppingBag className="h-4 w-4 text-primary" />
             <span>{displayName}</span>
@@ -131,15 +131,15 @@ export function CustomerOrderHistorySheet({
           </SheetDescription>
 
           <div className="grid grid-cols-2 gap-2.5 pt-3">
-            <div className="rounded-lg border border-border/60 bg-card px-3 py-2">
+            <div className="rounded-lg border border-border bg-card px-3 py-2">
               <div className="text-[11px] text-muted-foreground">Lifetime orders</div>
               <div className="text-lg font-bold font-mono tabular-nums text-foreground">
                 {loading ? <Skeleton className="h-6 w-10 mt-0.5" /> : totalOrders}
               </div>
             </div>
-            <div className="rounded-lg border border-border/60 bg-card px-3 py-2">
+            <div className="rounded-lg border border-border bg-card px-3 py-2">
               <div className="text-[11px] text-muted-foreground">Total spent</div>
-              <div className="text-lg font-bold font-mono tabular-nums text-emerald-500">
+              <div className="text-lg font-bold font-mono tabular-nums text-emerald-700">
                 {loading ? <Skeleton className="h-6 w-20 mt-0.5" /> : formatCurrency(totalSpent)}
               </div>
             </div>
@@ -149,7 +149,7 @@ export function CustomerOrderHistorySheet({
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {loading ? (
             Array.from({ length: 4 }).map((_, idx) => (
-              <div key={idx} className="rounded-lg border border-border/60 p-4 space-y-2.5">
+              <div key={idx} className="rounded-lg border border-border p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <Skeleton className="h-4 w-24" />
                   <Skeleton className="h-5 w-20 rounded-full" />
@@ -188,7 +188,7 @@ export function CustomerOrderHistorySheet({
                             variant="outline"
                             className={`text-[10px] ${
                               order.cutleryRequired
-                                ? "border-amber-500/40 text-amber-500"
+                                ? "border-amber-300 text-amber-700"
                                 : "text-muted-foreground"
                             }`}
                           >
@@ -213,7 +213,7 @@ export function CustomerOrderHistorySheet({
                   </div>
 
                   {/* Items ordered */}
-                  <div className="rounded-md bg-muted/30 border border-border/50 px-3 py-2 space-y-1.5 text-xs">
+                  <div className="rounded-md bg-muted/30 border border-border px-3 py-2 space-y-1.5 text-xs">
                     {order.items.map((item, idx) => (
                       <div key={idx} className="space-y-0.5">
                         <div className="flex items-center justify-between gap-2">
@@ -244,7 +244,7 @@ export function CustomerOrderHistorySheet({
 
                   {/* Customer note if present */}
                   {order.notes && order.notes.trim() && (
-                    <div className="flex items-start gap-1.5 rounded-md bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 text-[11px] text-amber-500">
+                    <div className="flex items-start gap-1.5 rounded-md bg-amber-50 border border-amber-300 px-2.5 py-1.5 text-[11px] text-amber-700">
                       <MessageSquare className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                       <span>
                         <strong className="font-semibold">Customer Note:</strong> {order.notes}
@@ -253,7 +253,7 @@ export function CustomerOrderHistorySheet({
                   )}
 
                   {/* Quick actions */}
-                  <div className="flex items-center justify-end gap-2 pt-1 border-t border-border/40">
+                  <div className="flex items-center justify-end gap-2 pt-1 border-t border-border">
                     <Button
                       type="button"
                       variant="outline"

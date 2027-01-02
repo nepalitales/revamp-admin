@@ -371,8 +371,8 @@ export default function ProductsPage() {
                       variant="outline"
                       className={`backdrop-blur-md shadow-xs text-[11px] font-semibold gap-1 ${
                         product.type === "non-veg"
-                          ? "bg-rose-950/70 border-rose-500/50 text-rose-300"
-                          : "bg-emerald-950/70 border-emerald-500/50 text-emerald-300"
+                          ? "bg-rose-950/70 border-rose-300 text-rose-700"
+                          : "bg-emerald-950/70 border-emerald-300 text-emerald-700"
                       }`}
                     >
                       <span
@@ -449,7 +449,7 @@ export default function ProductsPage() {
         )
       ) : (
         /* ── List / Table View ──────────────────────────────── */
-        <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+        <Card className="border-border py-0 gap-0 overflow-hidden">
           <CardContent className="p-0">
             <Table>
               <TableHeader>
@@ -509,8 +509,8 @@ export default function ProductsPage() {
                           variant="outline"
                           className={
                             product.type === "non-veg"
-                              ? "border-rose-500/30 text-rose-400 bg-rose-500/10 gap-1 text-[11px]"
-                              : "border-emerald-500/30 text-emerald-400 bg-emerald-500/10 gap-1 text-[11px]"
+                              ? "border-rose-300 text-rose-700 bg-rose-50 gap-1 text-[11px]"
+                              : "border-emerald-300 text-emerald-700 bg-emerald-50 gap-1 text-[11px]"
                           }
                         >
                           <span
@@ -645,7 +645,7 @@ export default function ProductsPage() {
                     className={`h-9 text-xs gap-1.5 ${
                       type === "veg"
                         ? "bg-emerald-600 hover:bg-emerald-700 text-white font-medium"
-                        : "border-emerald-600/30 text-emerald-500 hover:bg-emerald-500/10"
+                        : "border-emerald-300 text-emerald-700 hover:bg-emerald-50"
                     }`}
                     onClick={() => setType("veg")}
                   >
@@ -658,7 +658,7 @@ export default function ProductsPage() {
                     className={`h-9 text-xs gap-1.5 ${
                       type === "non-veg"
                         ? "bg-rose-600 hover:bg-rose-700 text-white font-medium"
-                        : "border-rose-600/30 text-rose-500 hover:bg-rose-500/10"
+                        : "border-rose-300 text-rose-700 hover:bg-rose-50"
                     }`}
                     onClick={() => setType("non-veg")}
                   >
@@ -684,7 +684,7 @@ export default function ProductsPage() {
               <div className="flex items-center justify-between">
                 <Label>Product Image</Label>
                 {imageUrl && (
-                  <span className="text-[11px] text-emerald-500 font-medium flex items-center gap-1">
+                  <span className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Stored in Cloudinary
                   </span>
                 )}

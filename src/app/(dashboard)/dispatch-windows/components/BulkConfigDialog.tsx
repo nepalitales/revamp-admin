@@ -169,7 +169,7 @@ export function BulkConfigDialog({
                     >
                       <div className="font-medium">{DAY_SHORT[d]}</div>
                       {isWeeklyOff && (
-                        <div className="text-[10px] text-rose-400 font-semibold">Weekly Off</div>
+                        <div className="text-[10px] text-rose-700 font-semibold">Weekly Off</div>
                       )}
                     </button>
                   );
@@ -218,7 +218,7 @@ export function BulkConfigDialog({
           <div className="p-4 border-t border-border bg-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="text-[11px] text-muted-foreground">
               {validationError ? (
-                <span className="text-rose-400 font-medium flex items-center gap-1">
+                <span className="text-rose-700 font-medium flex items-center gap-1">
                   <AlertCircle className="h-3.5 w-3.5" />
                   {validationError}
                 </span>

@@ -63,7 +63,7 @@ export function OrderAudioControl() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            <Volume2 className="size-3.5 text-emerald-500" />
+            <Volume2 className="size-3.5 text-emerald-700" />
             <span className="hidden md:inline">Order Chimes</span>
           </>
         ) : (
@@ -75,7 +75,7 @@ export function OrderAudioControl() {
       </PopoverTrigger>
 
       <PopoverContent align="end" side="bottom" sideOffset={8} className="w-80 p-4">
-        <PopoverHeader className="pb-2 border-b border-border/50">
+        <PopoverHeader className="pb-2 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -99,7 +99,7 @@ export function OrderAudioControl() {
 
         <div className="flex flex-col gap-3.5 pt-3 text-xs">
           {/* Main Toggle Switch */}
-          <div className="flex items-center justify-between rounded-lg border border-border/60 bg-muted/40 p-2.5">
+          <div className="flex items-center justify-between rounded-lg border border-border bg-muted/40 p-2.5">
             <div className="space-y-0.5">
               <div className="font-medium text-foreground">Play Sound on New Orders</div>
               <p className="text-[11px] text-muted-foreground">
@@ -118,7 +118,7 @@ export function OrderAudioControl() {
             <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
               <span>Preview Kitchen Alert</span>
               {!isAudioUnlocked && (
-                <span className="text-amber-500 font-normal">Click to unlock audio</span>
+                <span className="text-amber-700 font-normal">Click to unlock audio</span>
               )}
             </div>
             <Button
@@ -196,16 +196,16 @@ export function OrderAudioControl() {
           </div>
 
           {/* Audio Engine Status Footer */}
-          <div className="pt-1 border-t border-border/40 flex items-center justify-between text-[10px] text-muted-foreground">
+          <div className="pt-1 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <Sparkles className="size-2.5 text-primary" />
               Web Audio Synthesizer
             </span>
             <span>
               {isAudioUnlocked ? (
-                <span className="text-emerald-500 font-medium">Ready</span>
+                <span className="text-emerald-700 font-medium">Ready</span>
               ) : (
-                <span className="text-amber-500 font-medium">Tap to enable</span>
+                <span className="text-amber-700 font-medium">Tap to enable</span>
               )}
             </span>
           </div>

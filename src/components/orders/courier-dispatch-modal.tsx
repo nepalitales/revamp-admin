@@ -207,7 +207,7 @@ export function CourierDispatchModal({
         <DialogHeader>
           <div className="flex items-center justify-between pr-6">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <div className="p-2 rounded-lg bg-sky-50 text-sky-700 border border-sky-300">
                 <Truck className="h-5 w-5" />
               </div>
               <div>
@@ -219,7 +219,7 @@ export function CourierDispatchModal({
                 </DialogDescription>
               </div>
             </div>
-            <Badge variant="outline" className="text-xs border-sky-500/30 text-sky-400 bg-sky-500/5">
+            <Badge variant="outline" className="text-xs border-sky-300 text-sky-700 bg-sky-50">
               Doorstep Delivery
             </Badge>
           </div>
@@ -228,7 +228,7 @@ export function CourierDispatchModal({
         <div className="space-y-4 pt-2 text-xs">
           {/* ─── Step 1: Booking Details Cards ──────────────────── */}
           <div className="rounded-xl border border-border/70 bg-card p-3 space-y-3">
-            <div className="flex items-center justify-between border-b border-border/50 pb-2">
+            <div className="flex items-center justify-between border-b border-border pb-2">
               <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-primary" />
                 1. Order Dispatch Locations
@@ -240,7 +240,7 @@ export function CourierDispatchModal({
                 onClick={() => handleCopy(fullBookingSummary, "all", "Full Booking Details")}
               >
                 {copiedKey === "all" ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-emerald-700" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
@@ -250,7 +250,7 @@ export function CourierDispatchModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {/* Pickup Point */}
-              <div className="rounded-lg bg-muted/40 p-3.5 border border-border/40 space-y-2 flex flex-col justify-between">
+              <div className="rounded-lg bg-muted/40 p-3.5 border border-border space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground font-semibold pb-1">
                     <span>PICKUP (Kitchen Point)</span>
@@ -261,7 +261,7 @@ export function CourierDispatchModal({
                       onClick={() => handleCopy(KITCHEN_ADDRESS, "pickup", "Pickup Address")}
                     >
                       {copiedKey === "pickup" ? (
-                        <Check className="h-3 w-3 text-emerald-400" />
+                        <Check className="h-3 w-3 text-emerald-700" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}
@@ -282,7 +282,7 @@ export function CourierDispatchModal({
                     onClick={() => handleCopy(KITCHEN_PHONE, "kitchenPhone", "Kitchen Phone")}
                   >
                     {copiedKey === "kitchenPhone" ? (
-                      <Check className="h-2.5 w-2.5 text-emerald-400" />
+                      <Check className="h-2.5 w-2.5 text-emerald-700" />
                     ) : (
                       <Copy className="h-2.5 w-2.5" />
                     )}
@@ -291,7 +291,7 @@ export function CourierDispatchModal({
               </div>
 
               {/* Drop Point */}
-              <div className="rounded-lg bg-muted/40 p-3.5 border border-border/40 space-y-2 flex flex-col justify-between">
+              <div className="rounded-lg bg-muted/40 p-3.5 border border-border space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground font-semibold pb-1">
                     <span>DROP-OFF (Customer)</span>
@@ -302,7 +302,7 @@ export function CourierDispatchModal({
                       onClick={() => handleCopy(dropAddress, "drop", "Customer Drop Address")}
                     >
                       {copiedKey === "drop" ? (
-                        <Check className="h-3 w-3 text-emerald-400" />
+                        <Check className="h-3 w-3 text-emerald-700" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}
@@ -312,7 +312,7 @@ export function CourierDispatchModal({
                     {dropAddress}
                   </p>
                   {dropNote && (
-                    <p className="text-amber-400 text-[11px] pt-1">
+                    <p className="text-amber-700 text-[11px] pt-1">
                       Note: <span className="text-muted-foreground">{dropNote}</span>
                     </p>
                   )}
@@ -329,7 +329,7 @@ export function CourierDispatchModal({
                     onClick={() => handleCopy(order.customer.phone, "phone", "Phone")}
                   >
                     {copiedKey === "phone" ? (
-                      <Check className="h-2.5 w-2.5 text-emerald-400" />
+                      <Check className="h-2.5 w-2.5 text-emerald-700" />
                     ) : (
                       <Copy className="h-2.5 w-2.5" />
                     )}
@@ -343,7 +343,7 @@ export function CourierDispatchModal({
               <Button
                 variant="secondary"
                 size="sm"
-                className="h-8 text-xs gap-1.5 bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 font-semibold"
+                className="h-8 text-xs gap-1.5 bg-red-50 text-red-700 border border-red-300 hover:bg-red-50 font-semibold"
                 onClick={handleOpenBorzo}
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -352,7 +352,7 @@ export function CourierDispatchModal({
               <Button
                 variant="secondary"
                 size="sm"
-                className="h-8 text-xs gap-1.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:bg-blue-500/20 font-semibold"
+                className="h-8 text-xs gap-1.5 bg-blue-50 text-blue-700 border border-blue-300 hover:bg-blue-50 font-semibold"
                 onClick={handleOpenPorter}
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -372,7 +372,7 @@ export function CourierDispatchModal({
           {/* ─── Step 2: Tracking & Customer Notification ──────── */}
           <div className="rounded-xl border border-border/70 bg-card p-3 space-y-3">
             <span className="font-bold text-foreground text-sm flex items-center gap-1.5">
-              <Share2 className="h-4 w-4 text-emerald-400" />
+              <Share2 className="h-4 w-4 text-emerald-700" />
               2. Save Tracking & Notify Customer
             </span>
 
@@ -387,12 +387,12 @@ export function CourierDispatchModal({
                 className="h-8 text-xs font-mono"
               />
               {activeTrackingUrl ? (
-                <p className="text-[11px] text-emerald-400 font-medium flex items-center gap-1 pt-0.5">
+                <p className="text-[11px] text-emerald-700 font-medium flex items-center gap-1 pt-0.5">
                   <Check className="h-3 w-3" /> Live courier tracking link included in WhatsApp & SMS message
                 </p>
               ) : (
                 <p className="text-[11px] text-muted-foreground flex items-center gap-1 pt-0.5">
-                  <AlertCircle className="h-3 w-3 text-amber-400" /> Enter or paste courier tracking link above to attach it to customer WhatsApp & SMS
+                  <AlertCircle className="h-3 w-3 text-amber-700" /> Enter or paste courier tracking link above to attach it to customer WhatsApp & SMS
                 </p>
               )}
             </div>
@@ -403,7 +403,7 @@ export function CourierDispatchModal({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 text-xs gap-1.5 border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
+                className="h-8 text-xs gap-1.5 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
                 onClick={handleSendWhatsApp}
               >
                 <MessageSquare className="h-3.5 w-3.5" />
@@ -413,7 +413,7 @@ export function CourierDispatchModal({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 text-xs gap-1.5 border-sky-500/40 text-sky-400 hover:bg-sky-500/10"
+                className="h-8 text-xs gap-1.5 border-sky-300 text-sky-700 hover:bg-sky-50"
                 onClick={handleSendSms}
               >
                 <Send className="h-3.5 w-3.5" />
@@ -427,7 +427,7 @@ export function CourierDispatchModal({
                 onClick={() => handleCopy(notificationMessage, "msg", "Notification Message")}
               >
                 {copiedKey === "msg" ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-emerald-700" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
@@ -437,7 +437,7 @@ export function CourierDispatchModal({
           </div>
         </div>
 
-        <DialogFooter className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 border-t border-border/50">
+        <DialogFooter className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 border-t border-border">
           <Button
             variant="ghost"
             size="sm"

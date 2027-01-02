@@ -149,7 +149,7 @@ export default function CancelledOrdersPage() {
             </Link>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Ban className="h-5 w-5 text-rose-500" /> Cancelled orders
+            <Ban className="h-5 w-5 text-rose-700" /> Cancelled orders
           </h2>
           <p className="text-sm text-muted-foreground">
             Customer cancellations and kitchen-cancelled orders with refund status
@@ -252,12 +252,12 @@ export default function CancelledOrdersPage() {
 
       {/* KPI Stats */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="border-rose-500/20 bg-rose-500/5 py-0 gap-0">
+        <Card className="border-rose-300 bg-rose-50 py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="text-xs text-muted-foreground">
               Total cancelled orders
             </div>
-            <div className="text-2xl font-bold font-mono text-rose-400 tabular-nums">
+            <div className="text-2xl font-bold font-mono text-rose-700 tabular-nums">
               {loading ? <Skeleton className="h-8 w-16" /> : totalCount}
             </div>
             <p className="text-[11px] text-muted-foreground">
@@ -266,12 +266,12 @@ export default function CancelledOrdersPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-500/20 bg-emerald-500/5 py-0 gap-0">
+        <Card className="border-emerald-300 bg-emerald-50 py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="text-xs text-muted-foreground">
               Total refunds issued
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">
+            <div className="text-2xl font-bold font-mono text-emerald-700 tabular-nums">
               {loading ? <Skeleton className="h-8 w-24" /> : `₹${totalRefunded.toLocaleString("en-IN")}`}
             </div>
             <p className="text-[11px] text-muted-foreground">
@@ -282,7 +282,7 @@ export default function CancelledOrdersPage() {
       </div>
 
       {/* Cancelled Table */}
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
@@ -351,19 +351,19 @@ export default function CancelledOrdersPage() {
 
                         <TableCell>
                           {refund?.status === "refunded" ? (
-                            <Badge variant="outline" className="border-emerald-500/50 text-emerald-400 bg-emerald-500/10 text-[11px]">
+                            <Badge variant="outline" className="border-emerald-300 text-emerald-700 bg-emerald-50 text-[11px]">
                               Refunded ({refund.type})
                             </Badge>
                           ) : refund?.status === "pending" || refund?.status === "initiated" ? (
-                            <Badge variant="outline" className="border-amber-500/50 text-amber-400 bg-amber-500/10 text-[11px]">
+                            <Badge variant="outline" className="border-amber-300 text-amber-700 bg-amber-50 text-[11px]">
                               Processing ({refund.type})
                             </Badge>
                           ) : refund?.status === "failed" ? (
-                            <Badge variant="outline" className="border-rose-500/50 text-rose-400 bg-rose-500/10 text-[11px]">
+                            <Badge variant="outline" className="border-rose-300 text-rose-700 bg-rose-50 text-[11px]">
                               Failed ({refund.type})
                             </Badge>
                           ) : refund?.status === "declined" ? (
-                            <Badge variant="outline" className="border-rose-500/50 text-rose-400 bg-rose-500/10 text-[11px]">
+                            <Badge variant="outline" className="border-rose-300 text-rose-700 bg-rose-50 text-[11px]">
                               Declined
                             </Badge>
                           ) : (

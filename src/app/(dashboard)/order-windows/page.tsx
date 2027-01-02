@@ -366,8 +366,8 @@ export default function OrderWindowsPage() {
       <LiveWindowCard onUpdated={fetchData} />
 
       {/* Explanatory callout distinguishing Order Windows from Dispatch Windows */}
-      <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-500/20 bg-blue-500/5 text-xs text-muted-foreground">
-        <Info className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 p-4 rounded-xl border border-blue-300 bg-blue-50 text-xs text-muted-foreground">
+        <Info className="h-4 w-4 text-blue-700 shrink-0 mt-0.5" />
         <div className="space-y-0.5">
           <span className="font-semibold text-foreground">Order Windows vs. Dispatch Windows:</span>
           <p className="text-[11px] leading-relaxed">
@@ -396,7 +396,7 @@ export default function OrderWindowsPage() {
                 isWeeklyOff
                   ? "opacity-75 border-dashed bg-muted/20 cursor-pointer hover:border-destructive/40 hover:bg-destructive/5"
                   : isEveOfWeeklyOff
-                  ? "border-amber-500/40 bg-amber-500/5 cursor-pointer hover:border-amber-500/60"
+                  ? "border-amber-300 bg-amber-50 cursor-pointer hover:border-amber-500/60"
                   : "cursor-pointer hover:border-primary/50 hover:shadow-md"
               }`}
               onClick={() => handleCardClick(day)}
@@ -416,7 +416,7 @@ export default function OrderWindowsPage() {
                   {isWeeklyOff && (
                     <Badge
                       variant="outline"
-                      className="text-[10px] border-amber-500/40 text-amber-500 bg-amber-500/10"
+                      className="text-[10px] border-amber-300 text-amber-700 bg-amber-50"
                     >
                       Dispatch Off · Delivers Tue
                     </Badge>
@@ -424,7 +424,7 @@ export default function OrderWindowsPage() {
                   {isEveOfWeeklyOff && (
                     <Badge
                       variant="outline"
-                      className="text-[10px] border-rose-500/50 text-rose-500 bg-rose-500/10 font-medium"
+                      className="text-[10px] border-rose-300 text-rose-700 bg-rose-50 font-medium"
                     >
                       Intake Closed Today
                     </Badge>
@@ -437,14 +437,14 @@ export default function OrderWindowsPage() {
 
               <CardContent className="space-y-2">
                 {isWeeklyOff && (
-                  <div className="text-[11px] text-foreground bg-amber-500/10 border border-amber-500/20 rounded-md p-2 flex items-center gap-2">
-                    <Truck className="h-4 w-4 shrink-0 text-amber-500" />
+                  <div className="text-[11px] text-foreground bg-amber-50 border border-amber-300 rounded-md p-2 flex items-center gap-2">
+                    <Truck className="h-4 w-4 shrink-0 text-amber-700" />
                     <span>Dispatches paused today. Customer ordering is <strong>active for {DAY_LABELS[nextDay]} delivery</strong>.</span>
                   </div>
                 )}
                 {isEveOfWeeklyOff && (
-                  <div className="text-[11px] text-foreground bg-rose-500/10 border border-rose-500/20 rounded-md p-2 flex items-center gap-2">
-                    <CalendarOff className="h-4 w-4 shrink-0 text-rose-500" />
+                  <div className="text-[11px] text-foreground bg-rose-50 border border-rose-300 rounded-md p-2 flex items-center gap-2">
+                    <CalendarOff className="h-4 w-4 shrink-0 text-rose-700" />
                     <span>Storefront intake is <strong>closed today</strong> because tomorrow ({DAY_LABELS[nextDay]}) is kitchen weekly off.</span>
                   </div>
                 )}
@@ -453,7 +453,7 @@ export default function OrderWindowsPage() {
                     {day.windows.map((w, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between text-xs py-1 px-2 rounded-md bg-muted/40 border border-border/50"
+                        className="flex items-center justify-between text-xs py-1 px-2 rounded-md bg-muted/40 border border-border"
                       >
                         <div className="flex items-center gap-1.5 font-medium text-foreground">
                           <Clock className="h-3.5 w-3.5 text-muted-foreground" />
@@ -482,7 +482,7 @@ export default function OrderWindowsPage() {
                 <div className="pt-2 border-t flex items-center justify-between text-[11px] text-muted-foreground">
                   {isEveOfWeeklyOff ? (
                     <>
-                      <span className="text-rose-500 font-medium">Intake closed</span>
+                      <span className="text-rose-700 font-medium">Intake closed</span>
                       <span className="text-primary font-medium hover:underline flex items-center gap-0.5">
                         Manage in Weekly Off <ArrowUpRight className="h-3 w-3" />
                       </span>
@@ -524,8 +524,8 @@ export default function OrderWindowsPage() {
           </DialogHeader>
 
           {editDay && weeklyOff.includes(editDay.day) && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-foreground flex items-start gap-2.5">
-              <CalendarOff className="h-4 w-4 shrink-0 mt-0.5 text-amber-500" />
+            <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-foreground flex items-start gap-2.5">
+              <CalendarOff className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
               <div className="space-y-1">
                 <p className="font-semibold text-xs leading-none">Kitchen dispatch is off on {DAY_LABELS[editDay.day]}s</p>
                 <p className="text-xs text-muted-foreground">
@@ -639,7 +639,7 @@ export default function OrderWindowsPage() {
                       </div>
 
                       {/* Bottom Line: Session Intake Cap & Duration */}
-                      <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50 text-xs">
+                      <div className="flex items-center justify-between gap-3 pt-2 border-t border-border text-xs">
                         <div className="flex items-center gap-2">
                           <Label className="text-xs text-muted-foreground whitespace-nowrap">
                             Session Order Cap:
@@ -748,7 +748,7 @@ export default function OrderWindowsPage() {
                 On Weekly Off days, the kitchen does not cook or deliver food. However, online ordering can remain open; customers can place advance pre-orders for delivery on the next open operating day.
               </p>
               {weeklyOffModalDay?.windows && weeklyOffModalDay.windows.length > 0 && (
-                <div className="pt-2 border-t border-border/50 text-[11px] text-muted-foreground">
+                <div className="pt-2 border-t border-border text-[11px] text-muted-foreground">
                   Saved standby slots:{" "}
                   <span className="font-semibold text-foreground">
                     {weeklyOffModalDay.windows.length} slots
@@ -877,7 +877,7 @@ export default function OrderWindowsPage() {
                       ) : (
                         <span
                           className={`text-[9px] font-bold tracking-wider mt-0.5 uppercase ${
-                            isSelected ? "text-background/80" : "text-emerald-500"
+                            isSelected ? "text-background/80" : "text-emerald-700"
                           }`}
                         >
                           OPEN
@@ -985,7 +985,7 @@ export default function OrderWindowsPage() {
                       </div>
 
                       {/* Bottom Line: Session Intake Cap & Duration */}
-                      <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50 text-xs">
+                      <div className="flex items-center justify-between gap-3 pt-2 border-t border-border text-xs">
                         <div className="flex items-center gap-2">
                           <Label className="text-xs text-muted-foreground whitespace-nowrap">
                             Session Order Cap:

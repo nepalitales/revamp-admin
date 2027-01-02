@@ -209,7 +209,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
         {/* Subtle top accent */}
         <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-muted/60 blur-3xl pointer-events-none" />
 
-        <CardHeader className="pb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-border/40">
+        <CardHeader className="pb-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-border">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-3 w-3">
@@ -226,11 +226,11 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
               <CardTitle className="text-lg font-bold tracking-tight flex items-center gap-2">
                 Live Ordering Window Controller
                 {isLive ? (
-                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 bg-emerald-500/10 font-bold px-2 py-0.5 text-xs">
+                  <Badge variant="outline" className="border-emerald-300 text-emerald-700 bg-emerald-50 font-bold px-2 py-0.5 text-xs">
                     <Radio className="h-3 w-3 mr-1 animate-pulse" /> LIVE OPEN
                   </Badge>
                 ) : isCapFull ? (
-                  <Badge variant="outline" className="border-amber-500/40 text-amber-700 bg-amber-500/10 font-bold px-2 py-0.5 text-xs">
+                  <Badge variant="outline" className="border-amber-300 text-amber-700 bg-amber-50 font-bold px-2 py-0.5 text-xs">
                     <Flame className="h-3 w-3 mr-1 text-amber-600" /> CAPACITY REACHED
                   </Badge>
                 ) : (
@@ -342,7 +342,7 @@ export function LiveWindowCard({ onUpdated }: LiveWindowCardProps) {
                 <span className="font-medium flex items-center gap-1.5">
                   <Truck className="h-3.5 w-3.5 text-blue-600" /> Linked Dispatch Slots
                 </span>
-                <Badge variant="outline" className="text-[10px] border-blue-500/30 text-blue-700 bg-blue-500/10">
+                <Badge variant="outline" className="text-[10px] border-blue-300 text-blue-700 bg-blue-50">
                   Pre-order Model
                 </Badge>
               </div>

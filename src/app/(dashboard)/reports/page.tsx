@@ -476,11 +476,11 @@ export default function ReportsPage() {
       {/* ─── KPI Stats Grid ─── */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Total Gross Revenue */}
-        <Card className="border-emerald-500/20 bg-emerald-500/5 py-0 gap-0">
+        <Card className="border-emerald-300 bg-emerald-50 py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>{reportMode === "daily" ? "Total gross revenue" : "Total monthly revenue"}</span>
-              <IndianRupee className="h-3.5 w-3.5 text-emerald-500" />
+              <IndianRupee className="h-3.5 w-3.5 text-emerald-700" />
             </div>
             {loading ? (
               <Skeleton className="h-8 w-28" />
@@ -498,7 +498,7 @@ export default function ReportsPage() {
         </Card>
 
         {/* Delivered / Paid Orders */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>{reportMode === "daily" ? "Paid orders" : "Monthly paid orders"}</span>
@@ -519,7 +519,7 @@ export default function ReportsPage() {
         </Card>
 
         {/* Average Order Value (AOV) */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Average order value</span>
@@ -541,11 +541,11 @@ export default function ReportsPage() {
         </Card>
 
         {/* Cancelled Orders */}
-        <Card className="border-rose-500/20 bg-rose-500/5 py-0 gap-0">
+        <Card className="border-rose-300 bg-rose-50 py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Cancelled orders</span>
-              <Badge variant="outline" className="text-[11px] font-mono border-rose-500/30 text-rose-400 bg-rose-500/10 py-0 tabular-nums">
+              <Badge variant="outline" className="text-[11px] font-mono border-rose-300 text-rose-700 bg-rose-50 py-0 tabular-nums">
                 {summary && summary.totalOrdersCount > 0
                   ? `${Math.round((summary.cancelledOrdersCount / summary.totalOrdersCount) * 100)}%`
                   : "0%"}
@@ -554,7 +554,7 @@ export default function ReportsPage() {
             {loading ? (
               <Skeleton className="h-8 w-16" />
             ) : (
-              <div className="text-2xl font-bold text-rose-400 font-mono tabular-nums">
+              <div className="text-2xl font-bold text-rose-700 font-mono tabular-nums">
                 {summary?.cancelledOrdersCount || 0}
               </div>
             )}
@@ -569,10 +569,10 @@ export default function ReportsPage() {
 
       {/* ─── Hero Performance Graph (Hourly for Daily, Day-by-Day for Monthly) ─── */}
       <Card className="border-border/80 bg-card/80 shadow-md">
-        <CardHeader className="pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/60">
+        <CardHeader className="pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border">
           <div className="space-y-0.5">
             <CardTitle className="text-base font-bold flex items-center gap-2">
-              <Activity className="h-4 w-4 text-emerald-400" />
+              <Activity className="h-4 w-4 text-emerald-700" />
               <span>
                 {reportMode === "daily"
                   ? "Hourly Performance & Order Trend"
@@ -595,7 +595,7 @@ export default function ReportsPage() {
               onClick={() => setActiveChartMetric("revenue")}
               className="text-xs h-7 px-3 gap-1.5 font-medium cursor-pointer"
             >
-              <IndianRupee className="h-3 w-3 text-emerald-400" />
+              <IndianRupee className="h-3 w-3 text-emerald-700" />
               Revenue (₹)
             </Button>
             <Button
@@ -605,7 +605,7 @@ export default function ReportsPage() {
               onClick={() => setActiveChartMetric("orders")}
               className="text-xs h-7 px-3 gap-1.5 font-medium cursor-pointer"
             >
-              <PackageCheck className="h-3 w-3 text-blue-400" />
+              <PackageCheck className="h-3 w-3 text-blue-700" />
               Orders Volume
             </Button>
           </div>
@@ -613,12 +613,12 @@ export default function ReportsPage() {
 
         <CardContent className="pt-4 space-y-4">
           {/* Quick Graph Summary Micro-Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-xl bg-muted/20 border border-border/60 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-xl bg-muted/20 border border-border text-xs">
             <div>
               <span className="text-[10px] text-muted-foreground uppercase font-semibold">
                 {reportMode === "daily" ? "Day Revenue" : "Month Revenue"}
               </span>
-              <p className="text-sm font-bold text-emerald-400 font-mono">
+              <p className="text-sm font-bold text-emerald-700 font-mono">
                 ₹{summary?.totalRevenue.toLocaleString("en-IN") || 0}
               </p>
             </div>
@@ -634,7 +634,7 @@ export default function ReportsPage() {
               <span className="text-[10px] text-muted-foreground uppercase font-semibold">
                 {reportMode === "daily" ? "Peak Order Volume" : "Peak Order Day"}
               </span>
-              <p className="text-sm font-bold text-blue-400 truncate">
+              <p className="text-sm font-bold text-blue-700 truncate">
                 {peakStats.peakOrders > 0 ? peakStats.peakOrdersLabel : "No orders yet"}
               </p>
             </div>
@@ -702,7 +702,7 @@ export default function ReportsPage() {
                             return (
                               <div className="flex items-center justify-between w-full gap-4">
                                 <span className="text-muted-foreground">Revenue</span>
-                                <span className="font-bold font-mono text-emerald-400">
+                                <span className="font-bold font-mono text-emerald-700">
                                   ₹{Number(value).toLocaleString("en-IN")}
                                 </span>
                               </div>
@@ -712,7 +712,7 @@ export default function ReportsPage() {
                             return (
                               <div className="flex items-center justify-between w-full gap-4">
                                 <span className="text-muted-foreground">Orders</span>
-                                <span className="font-bold font-mono text-blue-400">
+                                <span className="font-bold font-mono text-blue-700">
                                   {value} orders
                                 </span>
                               </div>
@@ -768,7 +768,7 @@ export default function ReportsPage() {
                             return (
                               <div className="flex items-center justify-between w-full gap-4">
                                 <span className="text-muted-foreground">Paid Orders</span>
-                                <span className="font-bold font-mono text-blue-400">
+                                <span className="font-bold font-mono text-blue-700">
                                   {value}
                                 </span>
                               </div>
@@ -778,7 +778,7 @@ export default function ReportsPage() {
                             return (
                               <div className="flex items-center justify-between w-full gap-4">
                                 <span className="text-muted-foreground">Cancelled</span>
-                                <span className="font-bold font-mono text-rose-400">
+                                <span className="font-bold font-mono text-rose-700">
                                   {value}
                                 </span>
                               </div>
@@ -809,12 +809,12 @@ export default function ReportsPage() {
       </Card>
 
       {/* ─── Top Selling Momos & Menu Items ─── */}
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
-        <CardHeader className="p-5 pb-3 border-b border-border/60">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
+        <CardHeader className="p-5 pb-3 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="space-y-1">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <UtensilsCrossed className="h-4 w-4 text-amber-500" />
+                <UtensilsCrossed className="h-4 w-4 text-amber-700" />
                 <span>Top selling items</span>
               </CardTitle>
               <CardDescription className="text-xs">
@@ -834,7 +834,7 @@ export default function ReportsPage() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-border/60">
+                <TableRow className="border-border">
                   <TableHead className="w-20">Rank</TableHead>
                   <TableHead>Product</TableHead>
                   <TableHead className="text-center">Units Sold</TableHead>
@@ -869,10 +869,10 @@ export default function ReportsPage() {
                     const percent = Math.min(100, Math.round((prod.revenueGenerated / maxProductRevenue) * 100));
 
                     return (
-                      <TableRow key={prod.productId} className="hover:bg-muted/40 border-border/50">
+                      <TableRow key={prod.productId} className="hover:bg-muted/40 border-border">
                         <TableCell className="font-bold text-sm">
                           {idx === 0 ? (
-                            <span className="flex items-center gap-1 text-amber-400 font-bold">
+                            <span className="flex items-center gap-1 text-amber-700 font-bold">
                               #1
                             </span>
                           ) : idx === 1 ? (
@@ -898,7 +898,7 @@ export default function ReportsPage() {
                           </Badge>
                         </TableCell>
 
-                        <TableCell className="font-semibold text-xs text-emerald-400 font-mono">
+                        <TableCell className="font-semibold text-xs text-emerald-700 font-mono">
                           ₹{prod.revenueGenerated.toLocaleString("en-IN")}
                         </TableCell>
 

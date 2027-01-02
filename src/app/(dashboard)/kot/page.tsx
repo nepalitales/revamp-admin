@@ -696,7 +696,7 @@ export default function KotPosPage() {
         <div>
           <h2 className="text-xl font-bold tracking-tight flex items-center gap-2">
             Counter POS
-            <Badge variant="outline" className="font-mono text-[10px] border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Badge variant="outline" className="font-mono text-[10px] border-emerald-300 bg-emerald-50 text-emerald-600">
               Counter Order
             </Badge>
           </h2>
@@ -716,7 +716,7 @@ export default function KotPosPage() {
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                   windowStatus.window.isOpen
-                    ? "bg-emerald-500/15 text-emerald-500"
+                    ? "bg-emerald-50 text-emerald-700"
                     : "bg-destructive/15 text-destructive"
                 }`}
               >
@@ -739,7 +739,7 @@ export default function KotPosPage() {
 
       {/* ─── Collapsible Recent POS Orders Strip ──────────────────────── */}
       {showRecent && (
-        <Card className="border-border/60">
+        <Card className="border-border">
           <CardHeader className="py-2.5 px-4 border-b">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Today&apos;s POS Orders - Click Print KOT to Reprint
@@ -776,9 +776,9 @@ export default function KotPosPage() {
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                       <span className="flex items-center gap-1">
                         {kot.orderType === "pickup" ? (
-                          <Store className="h-3 w-3 text-emerald-500" />
+                          <Store className="h-3 w-3 text-emerald-700" />
                         ) : (
-                          <Truck className="h-3 w-3 text-blue-500" />
+                          <Truck className="h-3 w-3 text-blue-700" />
                         )}
                         {kot.orderType === "pickup" ? "Take Away" : "Delivery"}
                       </span>
@@ -1080,7 +1080,7 @@ export default function KotPosPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Store className="h-3.5 w-3.5 text-emerald-500" />
+                <Store className="h-3.5 w-3.5 text-emerald-700" />
                 Take Away
               </button>
               <button
@@ -1092,7 +1092,7 @@ export default function KotPosPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Truck className="h-3.5 w-3.5 text-blue-500" />
+                <Truck className="h-3.5 w-3.5 text-blue-700" />
                 Delivery
               </button>
             </div>
@@ -1193,7 +1193,7 @@ export default function KotPosPage() {
               {orderType === "delivery" && (
                 <div className="rounded-md border bg-muted/20 p-2.5 space-y-2">
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
-                    <MapPin className="h-3.5 w-3.5 text-blue-500" />
+                    <MapPin className="h-3.5 w-3.5 text-blue-700" />
                     Delivery Address *
                   </div>
                   <Input

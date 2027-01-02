@@ -94,15 +94,15 @@ export default function OrderSettingsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 max-w-4xl">
-        <Card className="border-border/60 py-0 gap-0">
-          <CardHeader className="p-5 pb-3 border-b border-border/60">
+        <Card className="border-border py-0 gap-0">
+          <CardHeader className="p-5 pb-3 border-b border-border">
             <CardTitle className="text-base font-semibold">Fulfillment</CardTitle>
             <CardDescription className="text-xs">
               Pickup is collected from Metropolis Rivera, Kasarvadavali. Delivery covers Mumbai &amp; Thane.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between rounded-lg border border-border/60 p-4">
+            <div className="flex items-center justify-between rounded-lg border border-border p-4">
               <div className="flex items-center gap-3">
                 <Store className="h-4 w-4 text-muted-foreground shrink-0" />
                 <div className="space-y-0.5">
@@ -119,7 +119,7 @@ export default function OrderSettingsPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-border/60 p-4">
+            <div className="flex items-center justify-between rounded-lg border border-border p-4">
               <div className="flex items-center gap-3">
                 <Bike className="h-4 w-4 text-muted-foreground shrink-0" />
                 <div className="space-y-0.5">
@@ -150,8 +150,8 @@ export default function OrderSettingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-border/60 py-0 gap-0">
-          <CardHeader className="p-5 pb-3 border-b border-border/60">
+        <Card className="border-border py-0 gap-0">
+          <CardHeader className="p-5 pb-3 border-b border-border">
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-muted-foreground" />
@@ -178,8 +178,8 @@ export default function OrderSettingsPage() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs text-muted-foreground flex items-start gap-2 mt-1">
-              <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+            <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-xs text-muted-foreground flex items-start gap-2 mt-1">
+              <ShieldCheck className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
               <span>
                 Historical order analytics and past transaction references remain preserved in reports and order details.
               </span>

@@ -379,7 +379,7 @@ export default function InventoryPrepPage() {
               </Badge>
             )}
             {selectedDate === todayStr && (
-              <Badge variant="outline" className="text-[11px] text-emerald-500 border-emerald-500/30">
+              <Badge variant="outline" className="text-[11px] text-emerald-700 border-emerald-300">
                 Today
               </Badge>
             )}
@@ -405,7 +405,7 @@ export default function InventoryPrepPage() {
       </div>
 
       {/* Date Selector Navigation Bar */}
-      <Card className="border-border/60 py-0 gap-0">
+      <Card className="border-border py-0 gap-0">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Quick Date Pills */}
@@ -426,7 +426,7 @@ export default function InventoryPrepPage() {
                 className={`h-8 text-xs font-medium cursor-pointer ${
                   selectedDate === tomorrowStr
                     ? "bg-amber-600 hover:bg-amber-700 text-white"
-                    : "border-amber-500/30 text-amber-700 dark:text-amber-400"
+                    : "border-amber-300 text-amber-700"
                 }`}
               >
                 Tomorrow (Next Day)
@@ -484,7 +484,7 @@ export default function InventoryPrepPage() {
       {/* KPI Overview Strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* Total Orders */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span>Confirmed orders</span>
@@ -500,7 +500,7 @@ export default function InventoryPrepPage() {
               {(data?.summary.cutleryRequiredOrders ?? 0) > 0 && (
                 <>
                   <span>·</span>
-                  <span className="text-amber-600 dark:text-amber-400 font-medium">
+                  <span className="text-amber-600 font-medium">
                     {data?.summary.cutleryRequiredOrders} cutlery
                   </span>
                 </>
@@ -510,13 +510,13 @@ export default function InventoryPrepPage() {
         </Card>
 
         {/* Total Plates to Cook (Food Dishes Only) */}
-        <Card className="border-amber-500/20 bg-amber-500/5 py-0 gap-0">
+        <Card className="border-amber-300 bg-amber-50 py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span>Plates to cook</span>
-              <ChefHat className="h-3.5 w-3.5 text-amber-500" />
+              <ChefHat className="h-3.5 w-3.5 text-amber-700" />
             </div>
-            <div className="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 tabular-nums">
+            <div className="text-2xl font-bold font-mono text-amber-600 tabular-nums">
               {loading ? <Skeleton className="h-8 w-16" /> : productionMetrics.totalPlates}
             </div>
             <div className="text-[11px] text-muted-foreground flex items-center gap-2 font-medium tabular-nums">
@@ -534,13 +534,13 @@ export default function InventoryPrepPage() {
         </Card>
 
         {/* Add-ons & Sides to Prep */}
-        <Card className="border-cyan-500/20 bg-cyan-500/5 py-0 gap-0">
+        <Card className="border-cyan-300 bg-cyan-50 py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span>Add-ons &amp; dips</span>
-              <Layers className="h-3.5 w-3.5 text-cyan-500" />
+              <Layers className="h-3.5 w-3.5 text-cyan-700" />
             </div>
-            <div className="text-2xl font-bold font-mono text-cyan-600 dark:text-cyan-400 tabular-nums">
+            <div className="text-2xl font-bold font-mono text-cyan-600 tabular-nums">
               {loading ? <Skeleton className="h-8 w-16" /> : productionMetrics.categories.addons.total}
             </div>
             <div className="text-[11px] text-muted-foreground truncate" title={productionMetrics.categories.addons.summaryLabel}>
@@ -550,13 +550,13 @@ export default function InventoryPrepPage() {
         </Card>
 
         {/* Batch Timing / Value */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span>Batch slots &amp; value</span>
-              <Clock className="h-3.5 w-3.5 text-emerald-500" />
+              <Clock className="h-3.5 w-3.5 text-emerald-700" />
             </div>
-            <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
+            <div className="text-2xl font-bold font-mono text-emerald-600 tabular-nums">
               {loading ? <Skeleton className="h-8 w-20" /> : formatCurrency(data?.summary.totalRevenue ?? 0)}
             </div>
             <div className="text-[11px] text-muted-foreground tabular-nums">
@@ -568,12 +568,12 @@ export default function InventoryPrepPage() {
 
       {/* ─── Kitchen Production Dashboard (Category × Type Matrix) ─── */}
       {!loading && data && data.summary.totalOrders > 0 && (
-        <Card className="border-border/60 py-0 gap-0 overflow-hidden">
-          <CardHeader className="p-5 pb-3 border-b border-border/60 bg-muted/20">
+        <Card className="border-border py-0 gap-0 overflow-hidden">
+          <CardHeader className="p-5 pb-3 border-b border-border bg-muted/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <CardTitle className="text-base font-bold flex items-center gap-2">
-                  <ChefHat className="h-4 w-4 text-amber-500" />
+                  <ChefHat className="h-4 w-4 text-amber-700" />
                   Kitchen Production Dashboard
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -581,11 +581,11 @@ export default function InventoryPrepPage() {
                 </CardDescription>
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-xs font-bold font-mono px-2.5 py-1 bg-background border-amber-500/30">
-                  Total: <span className="text-amber-500 ml-1">{productionMetrics.totalPlates} Plates to Cook</span>
+                <Badge variant="outline" className="text-xs font-bold font-mono px-2.5 py-1 bg-background border-amber-300">
+                  Total: <span className="text-amber-700 ml-1">{productionMetrics.totalPlates} Plates to Cook</span>
                 </Badge>
                 {productionMetrics.categories.addons.total > 0 && (
-                  <Badge variant="outline" className="text-xs font-bold font-mono px-2 py-1 bg-background border-cyan-500/30 text-cyan-600 dark:text-cyan-400">
+                  <Badge variant="outline" className="text-xs font-bold font-mono px-2 py-1 bg-background border-cyan-300 text-cyan-600">
                     +{productionMetrics.categories.addons.total} Dips/Add-ons
                   </Badge>
                 )}
@@ -601,17 +601,17 @@ export default function InventoryPrepPage() {
                 onClick={() => setFoodFilter(foodFilter === "veg" ? "all" : "veg")}
                 className={`rounded-xl border p-3 cursor-pointer transition-all ${
                   foodFilter === "veg"
-                    ? "border-emerald-500 bg-emerald-500/15 ring-2 ring-emerald-500/30"
-                    : "border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10"
+                    ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/30"
+                    : "border-emerald-300 bg-emerald-50 hover:bg-emerald-50"
                 }`}
                 title="Click to filter table below by Veg"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-emerald-600 mb-1">
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     Veg Plates
                   </span>
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">
+                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-emerald-50 text-emerald-700 font-bold">
                     TYPE
                   </Badge>
                 </div>
@@ -629,17 +629,17 @@ export default function InventoryPrepPage() {
                 onClick={() => setFoodFilter(foodFilter === "non-veg" ? "all" : "non-veg")}
                 className={`rounded-xl border p-3 cursor-pointer transition-all ${
                   foodFilter === "non-veg"
-                    ? "border-rose-500 bg-rose-500/15 ring-2 ring-rose-500/30"
-                    : "border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10"
+                    ? "border-rose-500 bg-rose-50 ring-2 ring-rose-500/30"
+                    : "border-rose-300 bg-rose-50 hover:bg-rose-50"
                 }`}
                 title="Click to filter table below by Chicken / Non-Veg"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-rose-600 mb-1">
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-500" />
                     Chicken Plates
                   </span>
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">
+                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-rose-50 text-rose-700 font-bold">
                     TYPE
                   </Badge>
                 </div>
@@ -675,9 +675,9 @@ export default function InventoryPrepPage() {
                   <span className="text-xs font-normal text-muted-foreground ml-1">plates</span>
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1.5">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">{productionMetrics.categories.momo.veg} Veg</span>
+                  <span className="text-emerald-600 font-medium">{productionMetrics.categories.momo.veg} Veg</span>
                   <span>•</span>
-                  <span className="text-rose-600 dark:text-rose-400 font-medium">{productionMetrics.categories.momo.chicken} Chicken</span>
+                  <span className="text-rose-600 font-medium">{productionMetrics.categories.momo.chicken} Chicken</span>
                 </div>
               </div>
 
@@ -686,12 +686,12 @@ export default function InventoryPrepPage() {
                 onClick={() => setCategoryFilter(categoryFilter === "jhol" ? "all" : "jhol")}
                 className={`rounded-xl border p-3 cursor-pointer transition-all ${
                   categoryFilter === "jhol"
-                    ? "border-amber-500 bg-amber-500/15 ring-2 ring-amber-500/30"
-                    : "border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10"
+                    ? "border-amber-500 bg-amber-50 ring-2 ring-amber-500/30"
+                    : "border-amber-300 bg-amber-50 hover:bg-amber-50"
                 }`}
                 title="Click to filter table below by Jhol Momo"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-amber-600 mb-1">
                   <span className="flex items-center gap-1.5 font-bold">
                     Jhol Momo
                   </span>
@@ -704,9 +704,9 @@ export default function InventoryPrepPage() {
                   <span className="text-xs font-normal text-muted-foreground ml-1">plates</span>
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1.5">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">{productionMetrics.categories.jhol.veg} Veg</span>
+                  <span className="text-emerald-600 font-medium">{productionMetrics.categories.jhol.veg} Veg</span>
                   <span>•</span>
-                  <span className="text-rose-600 dark:text-rose-400 font-medium">{productionMetrics.categories.jhol.chicken} Chicken</span>
+                  <span className="text-rose-600 font-medium">{productionMetrics.categories.jhol.chicken} Chicken</span>
                 </div>
               </div>
 
@@ -715,12 +715,12 @@ export default function InventoryPrepPage() {
                 onClick={() => setCategoryFilter(categoryFilter === "shaphaley" ? "all" : "shaphaley")}
                 className={`rounded-xl border p-3 cursor-pointer transition-all ${
                   categoryFilter === "shaphaley"
-                    ? "border-indigo-500 bg-indigo-500/15 ring-2 ring-indigo-500/30"
-                    : "border-indigo-500/30 bg-indigo-500/5 hover:bg-indigo-500/10"
+                    ? "border-indigo-500 bg-indigo-50 ring-2 ring-indigo-500/30"
+                    : "border-indigo-300 bg-indigo-50 hover:bg-indigo-50"
                 }`}
                 title="Click to filter table below by Shaphaley"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-indigo-600 mb-1">
                   <span className="flex items-center gap-1.5 font-bold">
                     Shaphaley
                   </span>
@@ -733,9 +733,9 @@ export default function InventoryPrepPage() {
                   <span className="text-xs font-normal text-muted-foreground ml-1">plates</span>
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1.5">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-medium">{productionMetrics.categories.shaphaley.veg} Veg</span>
+                  <span className="text-emerald-600 font-medium">{productionMetrics.categories.shaphaley.veg} Veg</span>
                   <span>•</span>
-                  <span className="text-rose-600 dark:text-rose-400 font-medium">{productionMetrics.categories.shaphaley.chicken} Chicken</span>
+                  <span className="text-rose-600 font-medium">{productionMetrics.categories.shaphaley.chicken} Chicken</span>
                 </div>
               </div>
 
@@ -744,16 +744,16 @@ export default function InventoryPrepPage() {
                 onClick={() => setCategoryFilter(categoryFilter === "addons" ? "all" : "addons")}
                 className={`rounded-xl border p-3 cursor-pointer transition-all ${
                   categoryFilter === "addons"
-                    ? "border-cyan-500 bg-cyan-500/15 ring-2 ring-cyan-500/30"
-                    : "border-cyan-500/30 bg-cyan-500/5 hover:bg-cyan-500/10"
+                    ? "border-cyan-500 bg-cyan-50 ring-2 ring-cyan-500/30"
+                    : "border-cyan-300 bg-cyan-50 hover:bg-cyan-50"
                 }`}
                 title="Click to filter table below by Add-ons & Dips"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-cyan-600 mb-1">
                   <span className="flex items-center gap-1.5 font-bold">
                     Add-ons &amp; Dips
                   </span>
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold">
+                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 bg-cyan-50 text-cyan-700 font-bold">
                     EXTRA
                   </Badge>
                 </div>
@@ -773,10 +773,10 @@ export default function InventoryPrepPage() {
                 <TableHeader className="bg-muted/40">
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="w-[34%] font-bold text-foreground text-xs">Production Item Category</TableHead>
-                    <TableHead className="text-center font-bold text-emerald-600 dark:text-emerald-400 text-xs">
+                    <TableHead className="text-center font-bold text-emerald-600 text-xs">
                       Veg Plates
                     </TableHead>
-                    <TableHead className="text-center font-bold text-rose-600 dark:text-rose-400 text-xs">
+                    <TableHead className="text-center font-bold text-rose-600 text-xs">
                       Chicken Plates
                     </TableHead>
                     <TableHead className="text-center font-bold text-foreground text-xs">
@@ -796,10 +796,10 @@ export default function InventoryPrepPage() {
                         <span className="text-[11px] text-muted-foreground font-normal ml-1.5">(Steamed & Kothey)</span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                    <TableCell className="text-center font-mono font-medium text-emerald-600">
                       {productionMetrics.categories.momo.veg}
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-rose-600 dark:text-rose-400">
+                    <TableCell className="text-center font-mono font-medium text-rose-600">
                       {productionMetrics.categories.momo.chicken}
                     </TableCell>
                     <TableCell className="text-center font-mono font-black text-foreground">
@@ -828,10 +828,10 @@ export default function InventoryPrepPage() {
                         <span className="text-[11px] text-muted-foreground font-normal ml-1.5">(Spiced Soup Dumplings)</span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                    <TableCell className="text-center font-mono font-medium text-emerald-600">
                       {productionMetrics.categories.jhol.veg}
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-rose-600 dark:text-rose-400">
+                    <TableCell className="text-center font-mono font-medium text-rose-600">
                       {productionMetrics.categories.jhol.chicken}
                     </TableCell>
                     <TableCell className="text-center font-mono font-black text-foreground">
@@ -860,10 +860,10 @@ export default function InventoryPrepPage() {
                         <span className="text-[11px] text-muted-foreground font-normal ml-1.5">(Crispy Fried Pockets)</span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                    <TableCell className="text-center font-mono font-medium text-emerald-600">
                       {productionMetrics.categories.shaphaley.veg}
                     </TableCell>
-                    <TableCell className="text-center font-mono font-medium text-rose-600 dark:text-rose-400">
+                    <TableCell className="text-center font-mono font-medium text-rose-600">
                       {productionMetrics.categories.shaphaley.chicken}
                     </TableCell>
                     <TableCell className="text-center font-mono font-black text-foreground">
@@ -889,13 +889,13 @@ export default function InventoryPrepPage() {
                     <TableCell className="text-foreground uppercase tracking-wider text-[11px] py-3">
                       Total Production Run (Dishes)
                     </TableCell>
-                    <TableCell className="text-center font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm">
+                    <TableCell className="text-center font-mono font-black text-emerald-600 text-sm">
                       {productionMetrics.vegPlates} Veg
                     </TableCell>
-                    <TableCell className="text-center font-mono font-black text-rose-600 dark:text-rose-400 text-sm">
+                    <TableCell className="text-center font-mono font-black text-rose-600 text-sm">
                       {productionMetrics.chickenPlates} Chicken
                     </TableCell>
-                    <TableCell className="text-center font-mono font-black text-amber-600 dark:text-amber-400 text-sm">
+                    <TableCell className="text-center font-mono font-black text-amber-600 text-sm">
                       {productionMetrics.totalPlates} Plates
                     </TableCell>
                     <TableCell className="text-right font-mono font-bold text-foreground">
@@ -905,8 +905,8 @@ export default function InventoryPrepPage() {
 
                   {/* Add-ons & Condiments Summary Row */}
                   {productionMetrics.categories.addons.total > 0 && (
-                    <TableRow className="bg-cyan-500/5 font-medium border-t border-dashed border-border/80">
-                      <TableCell className="text-cyan-700 dark:text-cyan-400 font-semibold text-[11px] py-2.5">
+                    <TableRow className="bg-cyan-50 font-medium border-t border-dashed border-border/80">
+                      <TableCell className="text-cyan-700 font-semibold text-[11px] py-2.5">
                         <div className="flex items-center gap-1.5">
                           <Layers className="h-3.5 w-3.5" />
                           <span>Add-ons, Chutneys &amp; Dips</span>
@@ -918,7 +918,7 @@ export default function InventoryPrepPage() {
                       <TableCell className="text-center font-mono text-muted-foreground text-xs">
                         -
                       </TableCell>
-                      <TableCell className="text-center font-mono font-bold text-cyan-600 dark:text-cyan-400 text-xs">
+                      <TableCell className="text-center font-mono font-bold text-cyan-600 text-xs">
                         {productionMetrics.categories.addons.total} units
                       </TableCell>
                       <TableCell className="text-right text-[11px] text-muted-foreground italic">
@@ -935,27 +935,27 @@ export default function InventoryPrepPage() {
 
       {/* Special Dietary & Customer Instructions Alert Banner */}
       {!loading && data?.specialNotes && data.specialNotes.length > 0 && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5">
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3.5">
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+            <AlertCircle className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
             <div className="flex-1">
-              <h4 className="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider">
                 Kitchen Special Instructions & Requests ({data.specialNotes.length})
               </h4>
-              <p className="text-xs text-amber-800 dark:text-amber-400/90 mb-2">
+              <p className="text-xs text-amber-800 mb-2">
                 Chefs, please review these specific customer notes before preparing today&apos;s food:
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                 {data.specialNotes.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded bg-background/80 border border-amber-500/20 text-foreground"
+                    className="p-2 rounded bg-background/80 border border-amber-300 text-foreground"
                   >
                     <div className="flex items-center justify-between font-semibold text-[11px] text-muted-foreground mb-0.5">
                       <span>Order #{item.orderNumber} • {item.customerName}</span>
                       <span className="font-mono text-primary uppercase">{item.orderType}</span>
                     </div>
-                    <p className="font-medium text-amber-950 dark:text-amber-200 italic">
+                    <p className="font-medium text-amber-950 italic">
                       &ldquo;{item.note}&rdquo;
                     </p>
                   </div>
@@ -995,7 +995,7 @@ export default function InventoryPrepPage() {
             onClick={() => setActiveTab("notes")}
             className="h-8 text-xs font-semibold px-3 cursor-pointer shrink-0"
           >
-            <AlertCircle className="h-3.5 w-3.5 mr-1.5 text-amber-500" />
+            <AlertCircle className="h-3.5 w-3.5 mr-1.5 text-amber-700" />
             Kitchen Notes ({data?.specialNotes.length ?? 0})
           </Button>
 
@@ -1063,7 +1063,7 @@ export default function InventoryPrepPage() {
             <div className="space-y-6">
               {/* Dishes Table */}
               <Card className="border-border/80 shadow-xs overflow-hidden">
-                <CardHeader className="py-3.5 px-4 bg-muted/40 border-b border-border/60">
+                <CardHeader className="py-3.5 px-4 bg-muted/40 border-b border-border">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -1105,14 +1105,14 @@ export default function InventoryPrepPage() {
                       </div>
 
                       <div className="text-xs font-semibold text-muted-foreground hidden sm:block">
-                        Total: <span className="text-amber-500 font-bold">{productionMetrics.totalPlates} Plates</span>
+                        Total: <span className="text-amber-700 font-bold">{productionMetrics.totalPlates} Plates</span>
                       </div>
                     </div>
                   </div>
                 </CardHeader>
 
                 {/* Dedicated Filter & Search Toolbar */}
-                <div className="p-3 bg-muted/15 border-b border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="p-3 bg-muted/15 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Category Filter Pills */}
                     <div className="flex items-center gap-1 border border-border/80 rounded-lg p-0.5 bg-muted/40 overflow-x-auto">
@@ -1210,7 +1210,7 @@ export default function InventoryPrepPage() {
                       <TableRow className="bg-muted/20">
                         <TableHead className="w-[28%]">Dish / Item</TableHead>
                         <TableHead className="w-[10%] text-center">Type</TableHead>
-                        <TableHead className="w-[14%] text-center bg-amber-500/5 dark:bg-amber-500/10 font-bold text-foreground">
+                        <TableHead className="w-[14%] text-center bg-amber-50 dark:bg-amber-50 font-bold text-foreground">
                           Plates to Cook
                         </TableHead>
                         <TableHead className="w-[11%] text-center">
@@ -1240,8 +1240,8 @@ export default function InventoryPrepPage() {
                             <span
                               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
                                 dish.type === "veg"
-                                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
-                                  : "bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/20"
+                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
+                                  : "bg-rose-50 text-rose-700 border border-rose-300"
                               }`}
                             >
                               <span
@@ -1254,7 +1254,7 @@ export default function InventoryPrepPage() {
                           </TableCell>
 
                           {/* Total Plates to Cook */}
-                          <TableCell className="text-center font-black text-base text-amber-700 dark:text-amber-400 bg-amber-500/5 dark:bg-amber-500/10">
+                          <TableCell className="text-center font-black text-base text-amber-700 bg-amber-50 dark:bg-amber-50">
                             {dish.totalPortions}
                             <span className="text-xs font-normal text-muted-foreground ml-1">
                               {dish.totalPortions === 1 ? "plate" : "plates"}
@@ -1283,7 +1283,7 @@ export default function InventoryPrepPage() {
                                 {dish.slots.slice(0, 2).map((s, idx) => (
                                   <span
                                     key={idx}
-                                    className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-md bg-muted/80 text-foreground border border-border/60 shadow-2xs"
+                                    className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5 rounded-md bg-muted/80 text-foreground border border-border shadow-2xs"
                                     title={s.slotLabel}
                                   >
                                     <span className="text-muted-foreground font-medium">
@@ -1296,7 +1296,7 @@ export default function InventoryPrepPage() {
                                 ))}
 
                                 <Popover>
-                                  <PopoverTrigger className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 hover:bg-amber-500/20 transition-all font-semibold cursor-pointer">
+                                  <PopoverTrigger className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-500/25 hover:bg-amber-50 transition-all font-semibold cursor-pointer">
                                     <span>+{dish.slots.length - 2} more batches</span>
                                   </PopoverTrigger>
                                   <PopoverContent align="start" className="w-80 p-3 space-y-2.5 shadow-lg border-border">
@@ -1322,7 +1322,7 @@ export default function InventoryPrepPage() {
                                       {dish.slots.map((s, idx) => (
                                         <div
                                           key={idx}
-                                          className="flex items-center justify-between p-1.5 rounded-md bg-muted/40 border border-border/40 text-xs"
+                                          className="flex items-center justify-between p-1.5 rounded-md bg-muted/40 border border-border text-xs"
                                         >
                                           <div className="flex items-center gap-1.5">
                                             <Clock className="h-3 w-3 text-muted-foreground" />
@@ -1344,7 +1344,7 @@ export default function InventoryPrepPage() {
                                 {dish.slots.map((s, idx) => (
                                   <div
                                     key={idx}
-                                    className="flex items-center justify-between px-1.5 py-0.5 rounded bg-muted/70 text-foreground border border-border/60 shadow-2xs text-[10.5px]"
+                                    className="flex items-center justify-between px-1.5 py-0.5 rounded bg-muted/70 text-foreground border border-border shadow-2xs text-[10.5px]"
                                     title={s.slotLabel}
                                   >
                                     <span className="text-muted-foreground font-medium truncate">
@@ -1373,9 +1373,9 @@ export default function InventoryPrepPage() {
               {/* Addons & Condiments Prep Table */}
               {productionMetrics.categories.addons.items.length > 0 && (
                 <Card className="border-border/80 shadow-xs overflow-hidden">
-                  <CardHeader className="py-3 px-4 bg-muted/40 border-b border-border/60">
+                  <CardHeader className="py-3 px-4 bg-muted/40 border-b border-border">
                     <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <Layers className="h-3.5 w-3.5 text-cyan-500" />
+                      <Layers className="h-3.5 w-3.5 text-cyan-700" />
                       Add-ons, Chutneys & Condiments Required ({productionMetrics.categories.addons.items.length})
                     </CardTitle>
                   </CardHeader>
@@ -1393,7 +1393,7 @@ export default function InventoryPrepPage() {
                           <TableCell className="font-medium text-foreground">
                             {a.name}
                           </TableCell>
-                          <TableCell className="text-center font-black text-cyan-600 dark:text-cyan-400 font-mono">
+                          <TableCell className="text-center font-black text-cyan-600 font-mono">
                             {a.quantity} units
                           </TableCell>
                           <TableCell className="text-right text-xs text-muted-foreground font-mono">
@@ -1414,7 +1414,7 @@ export default function InventoryPrepPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {data.slots.map((slot) => (
                   <Card key={slot.slotId} className="border-border/80 shadow-xs">
-                    <CardHeader className="py-3 px-4 bg-muted/30 border-b border-border/60">
+                    <CardHeader className="py-3 px-4 bg-muted/30 border-b border-border">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Clock className="h-4 w-4 text-primary" />
@@ -1438,7 +1438,7 @@ export default function InventoryPrepPage() {
                         {slot.dishes.map((item, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center justify-between p-1.5 rounded bg-muted/40 border border-border/40"
+                            className="flex items-center justify-between p-1.5 rounded bg-muted/40 border border-border"
                           >
                             <span className="font-medium flex items-center gap-1.5">
                               <span
@@ -1466,7 +1466,7 @@ export default function InventoryPrepPage() {
             <div className="space-y-4">
               {data.specialNotes.length === 0 ? (
                 <Card className="p-8 text-center border-dashed">
-                  <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto mb-2" />
+                  <CheckCircle2 className="h-8 w-8 text-emerald-700 mx-auto mb-2" />
                   <h4 className="font-semibold text-sm">No Special Requests</h4>
                   <p className="text-xs text-muted-foreground mt-1">
                     No custom dietary or delivery notes were provided for this date&apos;s orders.
@@ -1475,7 +1475,7 @@ export default function InventoryPrepPage() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {data.specialNotes.map((noteItem, idx) => (
-                    <Card key={idx} className="border-amber-500/30 bg-amber-500/5">
+                    <Card key={idx} className="border-amber-300 bg-amber-50">
                       <CardContent className="p-4 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-foreground">
@@ -1488,7 +1488,7 @@ export default function InventoryPrepPage() {
                         <div className="text-muted-foreground text-[11px]">
                           Customer: {noteItem.customerName} ({noteItem.customerPhone}) • {noteItem.slotLabel}
                         </div>
-                        <div className="p-2.5 rounded bg-background border border-amber-500/20 text-sm font-medium text-amber-950 dark:text-amber-200">
+                        <div className="p-2.5 rounded bg-background border border-amber-300 text-sm font-medium text-amber-950">
                           &ldquo;{noteItem.note}&rdquo;
                         </div>
                       </CardContent>
@@ -1542,7 +1542,7 @@ export default function InventoryPrepPage() {
                           ))}
                         </div>
                         {ord.notes && (
-                          <div className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 italic">
+                          <div className="mt-1 text-[11px] text-amber-600 italic">
                             Note: &ldquo;{ord.notes}&rdquo;
                           </div>
                         )}
@@ -1552,7 +1552,7 @@ export default function InventoryPrepPage() {
                               variant="outline"
                               className={`text-[10px] ${
                                 ord.cutleryRequired
-                                  ? "border-amber-500/40 text-amber-600 dark:text-amber-400"
+                                  ? "border-amber-300 text-amber-600"
                                   : "text-muted-foreground"
                               }`}
                             >

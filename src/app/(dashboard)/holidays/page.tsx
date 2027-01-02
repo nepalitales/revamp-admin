@@ -292,21 +292,21 @@ export default function HolidaysPage() {
       </div>
 
       {/* ── 1-Day Advance Pre-Order Architectural Rule Callout ── */}
-      <Card className="border-amber-500/30 bg-amber-500/5 py-0 gap-0">
+      <Card className="border-amber-300 bg-amber-50 py-0 gap-0">
         <CardContent className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
-              <CalendarDays className="h-4 w-4 text-amber-500" />
+              <CalendarDays className="h-4 w-4 text-amber-700" />
               <span>How festival &amp; special holidays work (1-day advance pre-order)</span>
             </div>
-            <Badge variant="outline" className="border-amber-500/40 text-amber-500 bg-amber-500/10 text-xs">
+            <Badge variant="outline" className="border-amber-300 text-amber-700 bg-amber-50 text-xs">
               Automatic Intake Cut-off
             </Badge>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-lg border border-border/60 bg-background/80 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 font-bold text-rose-500">
+            <div className="rounded-lg border border-border bg-background/80 p-3 space-y-1">
+              <div className="flex items-center gap-1.5 font-bold text-rose-700">
                 <ShoppingBag className="h-4 w-4" />
                 <span>1. The Day Before the Holiday (Order Intake Closed)</span>
               </div>
@@ -315,8 +315,8 @@ export default function HolidaysPage() {
               </p>
             </div>
 
-            <div className="rounded-lg border border-border/60 bg-background/80 p-3 space-y-1">
-              <div className="flex items-center gap-1.5 font-bold text-emerald-500">
+            <div className="rounded-lg border border-border bg-background/80 p-3 space-y-1">
+              <div className="flex items-center gap-1.5 font-bold text-emerald-700">
                 <Truck className="h-4 w-4" />
                 <span>2. On the Holiday (Kitchen &amp; Admins 100% Free)</span>
               </div>
@@ -431,7 +431,7 @@ export default function HolidaysPage() {
                           {format(day, "d")}
                         </span>
                       )}
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500/80">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700/80">
                         OFF
                       </span>
                     </div>
@@ -464,9 +464,9 @@ export default function HolidaysPage() {
                   onClick={() => handleCellClick(day, false, holiday)}
                   className={`border-r border-b min-h-24 sm:min-h-28 p-2 cursor-pointer flex flex-col justify-between group transition-colors ${
                     holiday
-                      ? "bg-rose-500/10 hover:bg-rose-500/15"
+                      ? "bg-rose-50 hover:bg-rose-50"
                       : eveHoliday
-                      ? "bg-amber-500/10 hover:bg-amber-500/15"
+                      ? "bg-amber-50 hover:bg-amber-50"
                       : "bg-card hover:bg-accent/40"
                   }`}
                 >
@@ -495,7 +495,7 @@ export default function HolidaysPage() {
                         e.stopPropagation();
                         openEdit(holiday);
                       }}
-                      className="mt-1 w-full rounded-md border border-rose-500/40 bg-rose-500/20 px-2 py-1.5 text-xs font-bold text-rose-400 flex items-center justify-between gap-1 shadow-xs hover:bg-rose-500/30 transition-colors"
+                      className="mt-1 w-full rounded-md border border-rose-300 bg-rose-50 px-2 py-1.5 text-xs font-bold text-rose-700 flex items-center justify-between gap-1 shadow-xs hover:bg-rose-500/30 transition-colors"
                       title={`Holiday: ${holiday.reason}. Kitchen & dispatches closed today.`}
                     >
                       <div className="truncate">
@@ -506,7 +506,7 @@ export default function HolidaysPage() {
                     </div>
                   ) : eveHoliday ? (
                     <div
-                      className="mt-1 w-full rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[11px] font-semibold text-amber-400 space-y-0.5"
+                      className="mt-1 w-full rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700 space-y-0.5"
                       title={`Order Intake is closed today because tomorrow is a holiday (${eveHoliday.reason}).`}
                     >
                       <span className="block truncate">🛑 Intake Closed</span>
@@ -585,13 +585,13 @@ export default function HolidaysPage() {
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground text-xs font-medium">
-                        <span className="text-amber-400 font-semibold">{eveDateStr}</span>
+                        <span className="text-amber-700 font-semibold">{eveDateStr}</span>
                       </TableCell>
                       <TableCell className="font-medium text-foreground">
                         {h.reason}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="border-rose-500/40 text-rose-500 bg-rose-500/10 text-[11px]">
+                        <Badge variant="outline" className="border-rose-300 text-rose-700 bg-rose-50 text-[11px]">
                           Zero Cooking · Zero Deliveries
                         </Badge>
                       </TableCell>
@@ -637,7 +637,7 @@ export default function HolidaysPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-amber-500" />
+              <Sparkles className="h-5 w-5 text-amber-700" />
               <span>{editHoliday ? "Edit Festival Holiday" : "Schedule Festival Holiday"}</span>
             </DialogTitle>
             <DialogDescription className="text-xs">
@@ -671,18 +671,18 @@ export default function HolidaysPage() {
 
             {/* Live 1-Day Advance Pre-order Explainer Card */}
             {formPreview && (
-              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs space-y-2">
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs space-y-2">
                 <div className="flex items-center gap-1.5 font-bold text-foreground">
-                  <Info className="h-4 w-4 text-amber-500 shrink-0" />
+                  <Info className="h-4 w-4 text-amber-700 shrink-0" />
                   <span>1-Day Pre-Order Impact Preview</span>
                 </div>
                 <div className="space-y-1.5 text-[11px] leading-relaxed text-muted-foreground">
                   <div className="flex items-start gap-1.5">
-                    <span className="font-bold text-rose-500 shrink-0">🛑 {formPreview.eveFormatted}:</span>
+                    <span className="font-bold text-rose-700 shrink-0">🛑 {formPreview.eveFormatted}:</span>
                     <span>Customer order intake is <strong>automatically closed</strong>. No orders will be received.</span>
                   </div>
                   <div className="flex items-start gap-1.5">
-                    <span className="font-bold text-emerald-500 shrink-0">🏖️ {formPreview.holidayFormatted}:</span>
+                    <span className="font-bold text-emerald-700 shrink-0">🏖️ {formPreview.holidayFormatted}:</span>
                     <span>Kitchen &amp; delivery staff are <strong>100% free</strong>. No cooking or deliveries to handle!</span>
                   </div>
                 </div>

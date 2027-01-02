@@ -48,8 +48,8 @@ export function WeeklyOffDialog({
     <Dialog open={!!day} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <div className="flex items-center gap-2.5 text-rose-400 mb-1">
-            <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20">
+          <div className="flex items-center gap-2.5 text-rose-700 mb-1">
+            <div className="p-2 rounded-xl bg-rose-50 border border-rose-300">
               <CalendarOff className="h-5 w-5" />
             </div>
             <div>
@@ -69,7 +69,7 @@ export function WeeklyOffDialog({
               <span className="text-muted-foreground font-medium">Operating Status:</span>
               <Badge
                 variant="outline"
-                className="border-rose-500/40 text-rose-400 bg-rose-500/10 text-xs font-semibold"
+                className="border-rose-300 text-rose-700 bg-rose-50 text-xs font-semibold"
               >
                 Weekly Off Active
               </Badge>
@@ -78,7 +78,7 @@ export function WeeklyOffDialog({
               On Weekly Off days, the kitchen does not cook or deliver food (dispatch windows are not bookable). However, online ordering remains active on the storefront for advance pre-orders scheduled for the next open operating day.
             </p>
             {day.slots && day.slots.length > 0 && (
-              <div className="pt-2 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
+              <div className="pt-2 border-t border-border text-[11px] text-muted-foreground flex items-center justify-between">
                 <span>Preserved standby template:</span>
                 <span className="font-semibold text-foreground">
                   {day.slots.length} slots

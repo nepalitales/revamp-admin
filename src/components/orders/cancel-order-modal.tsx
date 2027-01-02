@@ -95,7 +95,7 @@ export function CancelOrderModal({
       <DialogContent className="sm:max-w-lg max-h-[92vh] overflow-y-auto">
         <form onSubmit={handleSubmit} className="space-y-4">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-rose-500">
+            <DialogTitle className="flex items-center gap-2 text-rose-700">
               <AlertTriangle className="h-5 w-5" />
               Cancel Order #{order.orderNumber}
             </DialogTitle>
@@ -121,7 +121,7 @@ export function CancelOrderModal({
           {/* Cancellation Reason */}
           <div className="space-y-2">
             <Label htmlFor="cancel-reason" className="text-xs font-semibold">
-              Cancellation Reason <span className="text-rose-500">*</span>
+              Cancellation Reason <span className="text-rose-700">*</span>
             </Label>
             <Input
               id="cancel-reason"
@@ -147,7 +147,7 @@ export function CancelOrderModal({
           {/* Refund Selection */}
           <div className="space-y-2">
             <Label htmlFor="refund-type" className="text-xs font-semibold">
-              Refund Policy Decision <span className="text-rose-500">*</span>
+              Refund Policy Decision <span className="text-rose-700">*</span>
             </Label>
             <Select
               value={refundType}

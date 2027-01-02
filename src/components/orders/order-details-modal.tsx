@@ -123,7 +123,7 @@ export function OrderDetailsModal({
                   <Button
                     size="sm"
                     variant="secondary"
-                    className="gap-1.5 text-xs h-8 bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 border border-sky-500/30"
+                    className="gap-1.5 text-xs h-8 bg-sky-50 text-sky-700 hover:bg-sky-500/25 border border-sky-300"
                     onClick={() => {
                       if (onBookCourier) {
                         onBookCourier(order);
@@ -162,7 +162,7 @@ export function OrderDetailsModal({
               <Button
                 variant="outline"
                 size="sm"
-                className="gap-1.5 text-xs h-8 border-sky-500/40 text-sky-400 hover:bg-sky-500/10"
+                className="gap-1.5 text-xs h-8 border-sky-300 text-sky-700 hover:bg-sky-50"
                 onClick={() => onBookCourier(order)}
               >
                 <Truck className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function OrderDetailsModal({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-1.5 text-xs h-8 text-emerald-400 hover:text-emerald-300 border-emerald-500/40"
+                  className="gap-1.5 text-xs h-8 text-emerald-700 hover:text-emerald-700 border-emerald-300"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Live Courier Tracking
@@ -187,7 +187,7 @@ export function OrderDetailsModal({
               <Button
                 variant="ghost"
                 size="sm"
-                className="gap-1.5 text-xs h-8 text-rose-400 hover:text-rose-300 ml-auto"
+                className="gap-1.5 text-xs h-8 text-rose-700 hover:text-rose-700 ml-auto"
                 onClick={() => onCancelOrder(order)}
               >
                 <Ban className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ export function OrderDetailsModal({
                   <Button
                     variant="outline"
                     size="xs"
-                    className="h-6 text-xs gap-1 border-amber-500/40 text-amber-400 hover:bg-amber-500/10"
+                    className="h-6 text-xs gap-1 border-amber-300 text-amber-700 hover:bg-amber-50"
                     onClick={() => onBookCourier(order)}
                   >
                     <Truck className="h-3 w-3" /> Book Borzo/Porter
@@ -240,12 +240,12 @@ export function OrderDetailsModal({
                 {order.deliveryAddress.borzoFormat.address}
               </div>
               {order.deliveryAddress.borzoFormat.note && (
-                <div className="text-xs text-amber-500 bg-amber-500/10 p-1.5 rounded border border-amber-500/20">
+                <div className="text-xs text-amber-700 bg-amber-50 p-1.5 rounded border border-amber-300">
                   <span className="font-semibold">Note:</span> {order.deliveryAddress.borzoFormat.note}
                 </div>
               )}
               {order.notes && order.notes.trim() !== (order.deliveryAddress.borzoFormat.note || "").trim() && (
-                <div className="text-xs text-amber-500 bg-amber-500/10 p-1.5 rounded border border-amber-500/20">
+                <div className="text-xs text-amber-700 bg-amber-50 p-1.5 rounded border border-amber-300">
                   <span className="font-semibold">Customer Note:</span> {order.notes}
                 </div>
               )}
@@ -253,8 +253,8 @@ export function OrderDetailsModal({
                 <div
                   className={`text-xs p-1.5 rounded border font-medium ${
                     order.cutleryRequired
-                      ? "text-sky-400 bg-sky-500/10 border-sky-500/20"
-                      : "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                      ? "text-sky-700 bg-sky-50 border-sky-300"
+                      : "text-emerald-700 bg-emerald-50 border-emerald-300"
                   }`}
                 >
                   <span className="font-semibold">Cutlery:</span>{" "}
@@ -268,7 +268,7 @@ export function OrderDetailsModal({
                     href={normalizeTrackingUrl(order.borzo.trackingUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-400 hover:underline flex items-center gap-1 font-mono text-[11px]"
+                    className="text-emerald-700 hover:underline flex items-center gap-1 font-mono text-[11px]"
                   >
                     Open Tracking Link <ExternalLink className="h-3 w-3" />
                   </a>
@@ -313,7 +313,7 @@ export function OrderDetailsModal({
                   <span>{isPickup ? "Free (Pickup)" : (order.deliveryFee > 0 ? `₹${order.deliveryFee}` : "As per Borzo/Porter")}</span>
                 </div>
                 {order.discount > 0 && (
-                  <div className="flex justify-between text-emerald-400">
+                  <div className="flex justify-between text-emerald-700">
                     <span>Discount</span>
                     <span>-₹{order.discount}</span>
                   </div>
@@ -343,8 +343,8 @@ export function OrderDetailsModal({
 
           {/* Refund Details (if any) */}
           {order.refund && order.refund.status !== "none" && (
-            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 space-y-2 text-xs">
-              <div className="font-semibold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="rounded-lg border border-rose-300 bg-rose-50 p-3.5 space-y-2 text-xs">
+              <div className="font-semibold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
                 <AlertCircle className="h-4 w-4" /> Refund Information ({order.refund.type.toUpperCase()})
               </div>
               <div className="grid grid-cols-2 gap-2">

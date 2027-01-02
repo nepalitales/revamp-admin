@@ -366,11 +366,11 @@ export default function CustomersPage() {
       {/* ── KPI cards ─────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Returning rate */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Returning rate</span>
-              <RotateCcw className="h-3.5 w-3.5 text-emerald-500" />
+              <RotateCcw className="h-3.5 w-3.5 text-emerald-700" />
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-bold font-mono text-foreground tabular-nums">
@@ -392,7 +392,7 @@ export default function CustomersPage() {
         </Card>
 
         {/* Total customers */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Total customers</span>
@@ -408,17 +408,17 @@ export default function CustomersPage() {
         </Card>
 
         {/* Repeat revenue */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Repeat customer revenue</span>
-              <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
+              <TrendingUp className="h-3.5 w-3.5 text-emerald-700" />
             </div>
             <div className="text-3xl font-bold font-mono text-foreground tabular-nums">
               {loading ? <Skeleton className="h-9 w-24" /> : formatCurrency(stats?.repeatSpent ?? 0)}
             </div>
             <div className="text-[11px] text-muted-foreground tabular-nums">
-              <span className="text-emerald-500 font-medium">
+              <span className="text-emerald-700 font-medium">
                 {stats?.repeatRevenuePercentage ?? 0}%
               </span>{" "}
               of total sales
@@ -427,7 +427,7 @@ export default function CustomersPage() {
         </Card>
 
         {/* Average frequency */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardContent className="p-5 space-y-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Average order frequency</span>
@@ -449,12 +449,12 @@ export default function CustomersPage() {
       {/* ── Charts row ────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Retention donut */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardHeader className="p-5 pb-3">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <PieIcon className="h-4 w-4 text-emerald-500" />
+                  <PieIcon className="h-4 w-4 text-emerald-700" />
                   Retention ratio
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -508,7 +508,7 @@ export default function CustomersPage() {
                 </div>
 
                 <div className="space-y-3 min-w-[180px]">
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-300">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                       <div>
@@ -523,7 +523,7 @@ export default function CustomersPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40 border border-border/60">
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40 border border-border">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
                       <div>
@@ -544,12 +544,12 @@ export default function CustomersPage() {
         </Card>
 
         {/* Frequency bar chart */}
-        <Card className="border-border/60 py-0 gap-0">
+        <Card className="border-border py-0 gap-0">
           <CardHeader className="p-5 pb-3">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4 text-indigo-500" />
+                  <BarChart3 className="h-4 w-4 text-indigo-700" />
                   Order frequency
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -616,7 +616,7 @@ export default function CustomersPage() {
       </div>
 
       {/* ── Search and segment toolbar ────────────────────────────── */}
-      <Card className="border-border/60 py-0 gap-0">
+      <Card className="border-border py-0 gap-0">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Segment tabs */}
@@ -683,7 +683,7 @@ export default function CustomersPage() {
       </Card>
 
       {/* ── Customer table ────────────────────────────────────────── */}
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader className="bg-muted/30">
@@ -737,9 +737,9 @@ export default function CustomersPage() {
                         <div className="flex items-center gap-2.5">
                           <div className={`flex size-7 items-center justify-center rounded-full text-[10px] font-semibold ${
                             isVIP
-                              ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+                              ? "bg-amber-50 text-amber-600 border border-amber-300"
                               : isRepeat
-                                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                                ? "bg-emerald-50 text-emerald-600 border border-emerald-300"
                                 : "bg-muted text-muted-foreground"
                           }`}>
                             {c.username ? c.username.charAt(0).toUpperCase() : "C"}
@@ -761,17 +761,17 @@ export default function CustomersPage() {
 
                       <TableCell className="text-center">
                         {isVIP ? (
-                          <Badge className="bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20 text-[10px] gap-1">
-                            <Star className="h-3 w-3 fill-current text-amber-500" />
+                          <Badge className="bg-amber-50 text-amber-700 border-amber-300 text-[10px] gap-1">
+                            <Star className="h-3 w-3 fill-current text-amber-700" />
                             VIP ({count}x)
                           </Badge>
                         ) : isRegular ? (
-                          <Badge className="bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/20 text-[10px]">
+                          <Badge className="bg-indigo-50 text-indigo-700 border-indigo-300 text-[10px]">
                             Regular ({count}x)
                           </Badge>
                         ) : isRepeat ? (
-                          <Badge className="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 text-[10px] gap-1">
-                            <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                          <Badge className="bg-emerald-50 text-emerald-700 border-emerald-300 text-[10px] gap-1">
+                            <CheckCircle2 className="h-3 w-3 text-emerald-700" />
                             Repeat ({count}x)
                           </Badge>
                         ) : (

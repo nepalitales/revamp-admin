@@ -276,7 +276,7 @@ export default function FaqsPage() {
       </div>
 
       {/* Table / List */}
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
         <CardContent className="p-0">
           {filteredFaqs.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">

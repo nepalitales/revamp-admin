@@ -240,7 +240,7 @@ export default function AddonsPage() {
         </Button>
       </div>
 
-      <Card className="border-border/60 py-0 gap-0 overflow-hidden">
+      <Card className="border-border py-0 gap-0 overflow-hidden">
         <CardContent className="p-0">
           <Table>
             <TableHeader>

@@ -313,7 +313,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
           </div>
 
           {/* Mode Selector */}
-          <div className="flex items-center gap-1 p-0.5 bg-muted/60 rounded-lg w-fit text-xs border border-border/50">
+          <div className="flex items-center gap-1 p-0.5 bg-muted/60 rounded-lg w-fit text-xs border border-border">
             <button
               type="button"
               onClick={() => setCapacityMode("total")}
@@ -436,7 +436,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
                 )}
               </div>
               {orderWindowCap !== undefined && Number(genTotalOrders) === orderWindowCap && (
-                <span className="text-[10px] text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                <span className="text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300">
                   ✓ Matches Intake Cap
                 </span>
               )}
@@ -460,8 +460,8 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
 
       {/* ─── Validation Error Banner ────────────────────────────── */}
       {hasErrors && (
-        <div className="flex items-center gap-2 p-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs">
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+        <div className="flex items-center gap-2 p-2.5 rounded-lg border border-rose-300 bg-rose-50 text-rose-700 text-xs">
+          <AlertCircle className="h-4 w-4 shrink-0 text-rose-700" />
           <span>
             Please resolve the highlighted slot conflicts before saving. Ensure start times are before end times and slots do not overlap.
           </span>
@@ -512,7 +512,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
                   }}
                   className={`grid grid-cols-[2rem_minmax(190px,1.2fr)_140px_85px_2.5rem] items-center gap-2 px-3 py-2 transition-all ${
                     conflict
-                      ? "bg-rose-500/10 border-l-4 border-l-rose-500"
+                      ? "bg-rose-50 border-l-4 border-l-rose-500"
                       : isSelected
                       ? "bg-primary/5 border-l-4 border-l-primary"
                       : "hover:bg-muted/30"
@@ -548,7 +548,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
                     )}
 
                     {conflict && (
-                      <span className="text-[10px] font-semibold text-rose-400 bg-rose-500/20 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0 truncate">
+                      <span className="text-[10px] font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0 truncate">
                         <AlertCircle className="h-2.5 w-2.5 shrink-0" />
                         {conflict}
                       </span>
@@ -606,7 +606,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
                     />
                     <span
                       className={`text-[10px] font-medium hidden sm:inline ${
-                        s.isActive !== false ? "text-emerald-400" : "text-muted-foreground"
+                        s.isActive !== false ? "text-emerald-700" : "text-muted-foreground"
                       }`}
                     >
                       {s.isActive !== false ? "Active" : "Off"}
@@ -620,7 +620,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
                       variant="ghost"
                       size="icon"
                       onClick={() => handleRemoveSlot(idx)}
-                      className="h-7 w-7 text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
+                      className="h-7 w-7 text-muted-foreground hover:text-rose-700 hover:bg-rose-50"
                       title="Remove slot"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -650,7 +650,7 @@ export function SlotManager({ slots, onChange, dayLabel, orderWindowCap }: SlotM
               variant="ghost"
               size="sm"
               onClick={() => onChange([])}
-              className="h-6 text-[11px] text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
+              className="h-6 text-[11px] text-muted-foreground hover:text-rose-700 hover:bg-rose-50"
             >
               Clear All
             </Button>

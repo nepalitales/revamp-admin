@@ -80,7 +80,7 @@ export function ScheduleTimeline({
   if (mini) {
     return (
       <div className={`w-full space-y-1 ${className}`}>
-        <div className="h-2 w-full bg-muted/40 rounded-full overflow-hidden relative border border-border/40">
+        <div className="h-2 w-full bg-muted/40 rounded-full overflow-hidden relative border border-border">
           {slots.map((s, idx) => {
             const start = timeToMinutes(s.start);
             const end = timeToMinutes(s.end);
@@ -96,7 +96,7 @@ export function ScheduleTimeline({
                 title={`${formatTime12(s.start)} - ${formatTime12(s.end)} (${s.maxCapacity} orders)`}
                 className={`absolute top-0 bottom-0 transition-all ${
                   isPaused
-                    ? "bg-muted-foreground/30 border-r border-border/50"
+                    ? "bg-muted-foreground/30 border-r border-border"
                     : "bg-primary/80 hover:bg-primary border-r border-background/40"
                 }`}
                 style={{
@@ -129,7 +129,7 @@ export function ScheduleTimeline({
         {ticks.map((t, i) => (
           <div
             key={i}
-            className="absolute top-0 bottom-0 border-l border-dashed border-border/40 pointer-events-none"
+            className="absolute top-0 bottom-0 border-l border-dashed border-border pointer-events-none"
             style={{ left: `${t.pct}%` }}
           />
         ))}
@@ -159,7 +159,7 @@ export function ScheduleTimeline({
               }${hasConflict ? ' - [Warning] ' + conflicts[idx] : ''}`}
               className={`absolute top-1 bottom-1 rounded-md px-1 text-[11px] font-medium flex flex-col justify-center items-center overflow-hidden transition-all group ${
                 hasConflict
-                  ? "bg-rose-500/30 border-2 border-rose-500 text-rose-300 ring-2 ring-rose-500/30 z-10"
+                  ? "bg-rose-500/30 border-2 border-rose-500 text-rose-700 ring-2 ring-rose-500/30 z-10"
                   : isSelected
                   ? "bg-primary text-primary-foreground border border-primary ring-2 ring-primary/40 shadow-sm z-10"
                   : isPaused
