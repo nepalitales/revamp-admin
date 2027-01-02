@@ -104,9 +104,14 @@ export default function DashboardPage() {
   }, [searchQuery]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const { istShortDate, istDayKey, greeting } = useMemo(() => {
-    const now = new Date();
     const istDay = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Kolkata",
       weekday: "long",
@@ -122,7 +127,7 @@ export default function DashboardPage() {
       hour: "numeric",
       hour12: false,
     }).format(now);
-    const hour = Number(hourStr);
+    const hour = Number(hourStr) % 24;
     const greet =
       hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
     return {
@@ -130,7 +135,7 @@ export default function DashboardPage() {
       istDayKey: istDay.toLowerCase(),
       greeting: greet,
     };
-  }, []);
+  }, [now]);
 
   const firstName = admin?.name?.split(" ")[0] || "Admin";
 
